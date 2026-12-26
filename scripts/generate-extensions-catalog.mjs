@@ -84,7 +84,7 @@ function renderTable(entries, options) {
   ];
 
   const body = rows.map((entry) => {
-    const name = `[${escapeCell(entry.name)}](https://www.prisma.io/extensions/${entry.slug})`;
+    const name = `[${escapeCell(entry.name)}](https://dev.kumose.cc/extensions/${entry.slug})`;
     const pkg = `\`${entry.package}\``;
     const databases = entry.databases
         .map((slug) => DATABASE_LABELS[slug] ?? slug.charAt(0).toUpperCase() + slug.slice(1))

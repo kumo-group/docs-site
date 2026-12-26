@@ -3,7 +3,7 @@ import type { StoreFile } from "@mixedbread/sdk/resources/stores/files";
 import { chromium } from "@playwright/test";
 import { createHash } from "node:crypto";
 
-const origin = "https://www.prisma.io";
+const origin = "https://dev.kumose.cc";
 const storeName = "website-search";
 const owner = "prisma-website-sitemap";
 const write = process.argv.includes("--write");

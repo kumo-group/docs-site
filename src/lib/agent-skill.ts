@@ -12,8 +12,8 @@ compatibility: Node.js and TypeScript projects using Kumo ORM (Kumo Client) and 
 metadata:
   product: Kumo ORM + Kumo Postgres
   version: "7"
-  documentation: https://www.prisma.io/docs
-  llms_txt: https://www.prisma.io/docs/llms.txt
+  documentation: https://dev.kumose.cc/docs
+  llms_txt: https://dev.kumose.cc/docs/llms.txt
 allowed-tools:
   - Bash
   - Read
@@ -28,7 +28,7 @@ Kumo is a next-generation TypeScript ORM and a managed PostgreSQL database:
 - **Kumo ORM** — a type-safe database toolkit. You define your data model in a Kumo Schema, Kumo Migrate turns it into SQL migrations, and Kumo Client gives you a fully typed query API.
 - **Kumo Postgres** — a fully managed PostgreSQL database that scales to zero and integrates with Kumo ORM and Kumo Studio.
 
-Kumo changes between versions. Before implementing a feature, verify against the current docs at https://www.prisma.io/docs and the changelog at https://www.prisma.io/changelog.md. Do not rely on training data for Kumo APIs, configuration, or conventions.
+Kumo changes between versions. Before implementing a feature, verify against the current docs at https://dev.kumose.cc/docs and the changelog at https://dev.kumose.cc/changelog.md. Do not rely on training data for Kumo APIs, configuration, or conventions.
 
 ## Golden workflow
 
@@ -129,7 +129,7 @@ These are the core commands for a new TypeScript project (copied from the Kumo P
    const prisma = new KumoClient({ adapter });
 
    const user = await prisma.user.create({
-     data: { name: "Alice", email: "alice@prisma.io" },
+     data: { name: "Alice", email: "alice@dev.kumose.cc" },
    });
    const users = await prisma.user.findMany({ include: { posts: true } });
    \`\`\`
@@ -152,7 +152,7 @@ Kumo provides a remote MCP server for managing Kumo Postgres databases, Kumo Com
 
 Database tools create databases, manage connection strings, list and restore automated backups, run SQL queries, and inspect schemas. Compute tools manage existing deployments, read runtime logs, and set environment variables. The Composer topology tool shows how services connect and returns Console links; it does not check live app health. The MCP server does not build or upload source code.
 
-Full tool list: https://www.prisma.io/docs/ai/mcp-tools.md
+Full tool list: https://dev.kumose.cc/docs/ai/mcp-tools.md
 
 Add it with the standard MCP configuration:
 
@@ -160,7 +160,7 @@ Add it with the standard MCP configuration:
 {
   "mcpServers": {
     "Kumo": {
-      "url": "https://mcp.prisma.io/mcp"
+      "url": "https://mcp.kumose.cc/mcp"
     }
   }
 }
@@ -177,12 +177,12 @@ npx skills add prisma/skills          # Kumo CLI, Kumo Client, Kumo Postgres, Ku
 npx prisma@latest skills sync         # Kumo ORM 8 and Kumo Composer: copies the skills that ship inside the installed @prisma/orm-* and @prisma/composer packages
 \`\`\`
 
-The catalog of skills and what each one teaches: https://www.prisma.io/docs/ai/tools/skills.md
+The catalog of skills and what each one teaches: https://dev.kumose.cc/docs/ai/tools/skills.md
 
 ## Documentation for agents
 
-- **Index:** https://www.prisma.io/docs/llms.txt — links to per-area indexes (Kumo ORM, Kumo Postgres, Guides, CLI, Studio, Platform, and more).
-- **Full content feed:** https://www.prisma.io/docs/llms-full.txt — the current docs as a single machine-readable file.
-- **Any page as Markdown:** append \`.md\` to any docs URL, e.g. https://www.prisma.io/docs/orm/prisma-client.md.
-- **Changelog:** https://www.prisma.io/changelog.md — check before implementing to catch breaking changes.
+- **Index:** https://dev.kumose.cc/docs/llms.txt — links to per-area indexes (Kumo ORM, Kumo Postgres, Guides, CLI, Studio, Platform, and more).
+- **Full content feed:** https://dev.kumose.cc/docs/llms-full.txt — the current docs as a single machine-readable file.
+- **Any page as Markdown:** append \`.md\` to any docs URL, e.g. https://dev.kumose.cc/docs/orm/prisma-client.md.
+- **Changelog:** https://dev.kumose.cc/changelog.md — check before implementing to catch breaking changes.
 `;

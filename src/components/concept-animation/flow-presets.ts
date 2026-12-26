@@ -1096,7 +1096,7 @@ const relationOneToOne: FlowScene = {
       h: 104,
       rows: [
         { key: "id", value: "u_01", origin: "production" },
-        { key: "email", value: "alice@prisma.io", origin: "preview" },
+        { key: "email", value: "alice@dev.kumose.cc", origin: "preview" },
       ],
     },
     {
@@ -1171,7 +1171,7 @@ const relationOneToMany: FlowScene = {
       h: 104,
       rows: [
         { key: "id", value: "u_01", origin: "production" },
-        { key: "email", value: "alice@prisma.io", origin: "preview" },
+        { key: "email", value: "alice@dev.kumose.cc", origin: "preview" },
       ],
     },
     {

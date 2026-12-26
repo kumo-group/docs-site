@@ -60,7 +60,7 @@ test("Radix's escaped tab IDs map back to stable preference values", () => {
 test("changing the database preserves anchors and other query parameters", () => {
   assert.equal(
     getDatabaseUrl(
-      "https://www.prisma.io/docs/orm/fundamentals/reading-data?utm_source=data-guide&db=mongodb#example-schema",
+      "https://dev.kumose.cc/docs/orm/fundamentals/reading-data?utm_source=data-guide&db=mongodb#example-schema",
       "postgresql",
     ),
     "/docs/orm/fundamentals/reading-data?utm_source=data-guide&db=postgresql#example-schema",

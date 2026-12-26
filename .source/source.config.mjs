@@ -9,7 +9,7 @@ import convert from "npm-to-yarn";
 
 // src/lib/remark-console-utm.ts
 import { visit } from "unist-util-visit";
-var CONSOLE_HOST = "console.prisma.io";
+var CONSOLE_HOST = "console.kumose.cc";
 var remarkConsoleUtm = () => (tree, vfile) => {
   const filePath = vfile.path ?? "";
   const isV6 = filePath.includes("content/docs.v6/") || filePath.includes("content/docs/orm/v6/");

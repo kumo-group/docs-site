@@ -2,8 +2,8 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { destinationHrefs, destinationPrompt, type DestinationTool } from "./page-destinations";
 
-const absoluteMarkdownUrl = "https://www.prisma.io/docs/orm.mdx";
-const prompt = "Read https://www.prisma.io/docs/orm.mdx, I want to ask questions about it.";
+const absoluteMarkdownUrl = "https://dev.kumose.cc/docs/orm.mdx";
+const prompt = "Read https://dev.kumose.cc/docs/orm.mdx, I want to ask questions about it.";
 
 /**
  * Where each tool expects the prompt. A wrong key or encoding breaks the

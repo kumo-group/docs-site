@@ -47,7 +47,7 @@ function buildTree(): PageTree.Root {
             $id: "ext",
             type: "page",
             name: "Status",
-            url: "https://status.prisma.io",
+            url: "https://status.kumose.cc",
             external: true,
           },
           page("Pricing", "/postgres/pricing"),
@@ -86,7 +86,7 @@ test("carries the descriptions the footer cards render", () => {
 test("skips external links, as the client footer did", () => {
   const items = getPageFooterItems(buildTree(), "/postgres/getting-started");
 
-  assert.notEqual(items.next?.url, "https://status.prisma.io");
+  assert.notEqual(items.next?.url, "https://status.kumose.cc");
 });
 
 test("stays inside the active ORM version", () => {

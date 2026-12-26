@@ -92,7 +92,7 @@ export default function GlobalError(_props: { error: Error & { digest?: string }
           Error
         </h1>
         <p className="subtitle">Something went wrong</p>
-        <a href="https://www.prisma.io/docs">Go to docs</a>
+        <a href="https://dev.kumose.cc/docs">Go to docs</a>
       </body>
     </html>
   );

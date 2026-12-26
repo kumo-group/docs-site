@@ -101,12 +101,12 @@ export function getTechArticleSchema(page: DocsPage) {
     author: {
       "@type": "Organization",
       name: "Kumo Data, Inc.",
-      url: "https://www.prisma.io",
+      url: "https://dev.kumose.cc",
     },
     publisher: {
       "@type": "Organization",
       name: "Kumo",
-      url: "https://www.prisma.io",
+      url: "https://dev.kumose.cc",
       logo: {
         "@type": "ImageObject",
         url: `${baseUrl}/logo.png`,

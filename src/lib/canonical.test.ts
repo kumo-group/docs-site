@@ -35,37 +35,37 @@ test("an absolute canonical is passed through", () => {
   assert.equal(
     resolveCanonicalUrl(
       "/orm/v6/more/troubleshooting/nuxt",
-      "https://www.prisma.io/docs/orm/v7/more/troubleshooting/nuxt",
+      "https://dev.kumose.cc/docs/orm/v7/more/troubleshooting/nuxt",
     ),
-    "https://www.prisma.io/docs/orm/v7/more/troubleshooting/nuxt",
+    "https://dev.kumose.cc/docs/orm/v7/more/troubleshooting/nuxt",
   );
 });
 
 test("absoluteCanonicalUrl joins a docs path onto the base URL", () => {
   assert.equal(
-    absoluteCanonicalUrl("/docs/orm/v7/more/troubleshooting/nuxt", "https://www.prisma.io"),
-    "https://www.prisma.io/docs/orm/v7/more/troubleshooting/nuxt",
+    absoluteCanonicalUrl("/docs/orm/v7/more/troubleshooting/nuxt", "https://dev.kumose.cc"),
+    "https://dev.kumose.cc/docs/orm/v7/more/troubleshooting/nuxt",
   );
   assert.equal(
-    absoluteCanonicalUrl("/docs/orm/v7/more/troubleshooting/nuxt", "https://www.prisma.io/"),
-    "https://www.prisma.io/docs/orm/v7/more/troubleshooting/nuxt",
+    absoluteCanonicalUrl("/docs/orm/v7/more/troubleshooting/nuxt", "https://dev.kumose.cc/"),
+    "https://dev.kumose.cc/docs/orm/v7/more/troubleshooting/nuxt",
   );
 });
 
 test("absoluteCanonicalUrl leaves an absolute canonical alone", () => {
   assert.equal(
     absoluteCanonicalUrl(
-      "https://www.prisma.io/docs/orm/v7/more/troubleshooting/nuxt",
+      "https://dev.kumose.cc/docs/orm/v7/more/troubleshooting/nuxt",
       "https://docs-preview.vercel.app",
     ),
-    "https://www.prisma.io/docs/orm/v7/more/troubleshooting/nuxt",
+    "https://dev.kumose.cc/docs/orm/v7/more/troubleshooting/nuxt",
   );
 });
 
 test("canonicalLinkHeader has the same shape as apps/site's Markdown route", () => {
   assert.equal(
-    canonicalLinkHeader("https://www.prisma.io/docs/compute/faq"),
-    '<https://www.prisma.io/docs/compute/faq>; rel="canonical"',
+    canonicalLinkHeader("https://dev.kumose.cc/docs/compute/faq"),
+    '<https://dev.kumose.cc/docs/compute/faq>; rel="canonical"',
   );
 });
 

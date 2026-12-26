@@ -67,9 +67,9 @@ test("every anchor in the docs navbar title has an accessible name", () => {
 });
 
 test("the Kumo lockup link is named for both assistive tech and text-only crawlers", () => {
-  const lockup = anchors(renderNavTitle()).find((a) => a.href === "https://www.prisma.io");
+  const lockup = anchors(renderNavTitle()).find((a) => a.href === "https://dev.kumose.cc");
 
-  assert.ok(lockup, "expected a link to www.prisma.io");
+  assert.ok(lockup, "expected a link to dev.kumose.cc");
   assert.equal(lockup.ariaLabel, "Kumo home");
   assert.equal(lockup.text, "Kumo home", "expected visually hidden anchor text");
 });
@@ -125,9 +125,9 @@ test("the navbar offers Log in and then Sign up, each on its own Console page", 
       return [item.text, `${url.origin}${url.pathname}`];
     }),
     [
-      ["Log in", "https://console.prisma.io/login"],
+      ["Log in", "https://console.kumose.cc/login"],
       // Not the Console root: signed out, it redirects to /login and drops the query.
-      ["Sign up", "https://console.prisma.io/sign-up"],
+      ["Sign up", "https://console.kumose.cc/sign-up"],
     ],
   );
   // No hardcoded UTM parameters: they would override the visitor's own,

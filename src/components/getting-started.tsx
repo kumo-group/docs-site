@@ -607,7 +607,7 @@ export function WorkflowHero({ children }: { children: ReactNode }) {
             ].join(","),
           }}
         />
-        {/* No prism ray here: the brand doctrine (prisma.io/brand) makes the
+        {/* No prism ray here: the brand doctrine (dev.kumose.cc/brand) makes the
             ray a state, never a static background stripe. */}
       </div>
       {/* The intro reads as the page's description, styled like every other

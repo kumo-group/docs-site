@@ -6,11 +6,11 @@
 export const mcpDiscoveryDocument = {
   version: "1.0.0",
   transport: "http",
-  url: "https://mcp.prisma.io/mcp",
+  url: "https://mcp.kumose.cc/mcp",
   servers: [
     {
       name: "prisma",
-      url: "https://mcp.prisma.io/mcp",
+      url: "https://mcp.kumose.cc/mcp",
       transport: "http",
       authentication: "oauth",
     },

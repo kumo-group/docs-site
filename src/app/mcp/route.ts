@@ -4,19 +4,19 @@
  * Agent-readiness audits probe the conventional `<origin>/mcp` endpoints with
  * an MCP initialize request to decide whether an MCP server is discoverable
  * (the `.well-known/mcp` discovery documents alone are not enough). The real
- * Kumo MCP server lives at https://mcp.prisma.io/mcp behind OAuth, so this
+ * Kumo MCP server lives at https://mcp.kumose.cc/mcp behind OAuth, so this
  * route proxies MCP protocol traffic (POST messages, GET SSE streams, DELETE
  * session teardown) to it and preserves the `WWW-Authenticate` challenge that
  * tells clients how to authenticate. Plain browser GETs are sent to the /mcp
  * marketing page instead.
  *
- * The equivalent endpoint on the site root (www.prisma.io/mcp) is handled by
+ * The equivalent endpoint on the site root (dev.kumose.cc/mcp) is handled by
  * header-matched rewrites in apps/site/next.config.mjs, because /mcp there is
  * already a marketing page.
  */
 export const dynamic = "force-dynamic";
 
-const MCP_SERVER_URL = "https://mcp.prisma.io/mcp";
+const MCP_SERVER_URL = "https://mcp.kumose.cc/mcp";
 
 const FORWARD_REQUEST_HEADERS = [
   "accept",
@@ -137,7 +137,7 @@ export async function GET(request: Request) {
   // MCP Streamable HTTP clients open the server event stream with
   // `Accept: text/event-stream`; anything else is a human with a browser.
   if (!accept.includes("text/event-stream")) {
-    return Response.redirect("https://www.prisma.io/mcp", 307);
+    return Response.redirect("https://dev.kumose.cc/mcp", 307);
   }
   return proxyToMcpServer(request);
 }

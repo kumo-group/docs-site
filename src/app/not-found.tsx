@@ -49,7 +49,7 @@ export default function NotFound() {
               We could not find the page you were looking for
             </p>
             <a
-              href="https://www.prisma.io/docs"
+              href="https://dev.kumose.cc/docs"
               className="text-fd-muted-foreground hover:text-fd-foreground transition-colors hover:underline motion-reduce:transition-none"
             >
               Go to docs

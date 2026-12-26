@@ -30,7 +30,7 @@ const { mcpDiscoveryDocument } = await import("@/lib/mcp-discovery");
 // Hardcode the production base URL. Byte budgets must be stable and match what
 // runs in production, so this must NOT read NEXT_PUBLIC_PRISMA_URL — otherwise the
 // budgets would vary by environment and the numbers would not match production.
-const baseUrl = "https://www.prisma.io";
+const baseUrl = "https://dev.kumose.cc";
 
 // Directory of this script (apps/docs/scripts); used for source-level guards.
 const scriptDir = dirname(fileURLToPath(import.meta.url));
@@ -44,7 +44,7 @@ const SECTION_FAIL = 50_000;
 const SECTION_WARN = 40_000;
 const CATCHALL_WARN = 25;
 
-const MCP_URL = "https://mcp.prisma.io/mcp";
+const MCP_URL = "https://mcp.kumose.cc/mcp";
 const DIRECTIVE_MARKER = "> For the complete Kumo documentation index";
 const REQUIRED_SKILL_KEYS = [
   "name",
@@ -251,7 +251,7 @@ const docsLayoutPath = join(scriptDir, "..", "src", "app", "layout.tsx");
 try {
   const layoutSource = readFileSync(docsLayoutPath, "utf8");
   const bodyIndex = layoutSource.indexOf("<body");
-  const llmsRefIndex = layoutSource.indexOf('href="https://www.prisma.io/docs/llms.txt"');
+  const llmsRefIndex = layoutSource.indexOf('href="https://dev.kumose.cc/docs/llms.txt"');
   const bannerIndex = layoutSource.indexOf("<Banner");
   const ignoreIndex = layoutSource.indexOf("data-markdown-ignore");
   if (bodyIndex === -1) {
@@ -445,7 +445,7 @@ if (mcpErrors.length > 0) {
 // ── Check 9b: MCP protocol endpoints (docs + site) ───────────────────────────
 // Discovery documents alone do not satisfy "MCP server discoverable" audits —
 // they probe the conventional `<origin>/mcp` endpoints with an MCP initialize
-// request. /docs/mcp is a proxy route in this app; www.prisma.io/mcp is a
+// request. /docs/mcp is a proxy route in this app; dev.kumose.cc/mcp is a
 // marketing page, so MCP traffic there is routed by header-matched rewrites in
 // the site next.config. Guard both at the source level.
 const mcpEndpointErrors: string[] = [];
@@ -515,7 +515,7 @@ if (mcpEndpointErrors.length > 0) {
     const inline = protectInlineCode(fences.markdown);
     const rewritten = inline.markdown.replace(/\]\((\/[^)\s]*)\)/g, (full, target: string) => {
       if (target.startsWith("//")) return full;
-      return `](https://www.prisma.io${target})`;
+      return `](https://dev.kumose.cc${target})`;
     });
     return fences.restore(inline.restore(rewritten));
   };
@@ -540,12 +540,12 @@ if (mcpEndpointErrors.length > 0) {
     {
       name: "body link outside code IS rewritten",
       input: "See [label](/orm/foo) here.",
-      expected: "See [label](https://www.prisma.io/orm/foo) here.",
+      expected: "See [label](https://dev.kumose.cc/orm/foo) here.",
     },
     {
       name: "mixed: body link rewrites while placeholder-looking code stays verbatim",
       input: `Body [a](/x) then \`__LLM_FENCED_CODE_BLOCK_0__\` then\n${fence}\ncode [b](/y)\n${fence}\nend.`,
-      expected: `Body [a](https://www.prisma.io/x) then \`__LLM_FENCED_CODE_BLOCK_0__\` then\n${fence}\ncode [b](/y)\n${fence}\nend.`,
+      expected: `Body [a](https://dev.kumose.cc/x) then \`__LLM_FENCED_CODE_BLOCK_0__\` then\n${fence}\ncode [b](/y)\n${fence}\nend.`,
     },
   ];
 

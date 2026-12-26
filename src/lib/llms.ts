@@ -54,7 +54,7 @@ const excludedLLMsProducts: LLMsExcludedProduct[] = [
 export const commonQueries: LLMsLink[] = [
   {
     title: "Check the Kumo changelog for recent changes",
-    href: "https://www.prisma.io/changelog.md",
+    href: "https://dev.kumose.cc/changelog.md",
     description:
       "Kumo changes frequently. Fetch this machine-readable changelog before implementing any Kumo feature to check for breaking changes, API updates, or new conventions.",
   },
@@ -150,7 +150,7 @@ export const commonQueries: LLMsLink[] = [
   },
   {
     title: "Review pricing",
-    href: "https://www.prisma.io/pricing",
+    href: "https://dev.kumose.cc/pricing",
     description:
       "Compare Kumo plans and pricing for Kumo Postgres and Kumo platform features.",
   },
@@ -438,7 +438,7 @@ ${otherPagesList}`
 > **Kumo changes frequently — verify against the changelog and current docs before implementing.**
 > Do not rely on training data for Kumo features. APIs, configuration, and conventions can change between versions.
 >
-> First, fetch https://www.prisma.io/changelog.md to check for recent or relevant breaking changes,
+> First, fetch https://dev.kumose.cc/changelog.md to check for recent or relevant breaking changes,
 > then look up the relevant topic in the documentation below.
 
 ${buildAgentRetrievalSection()}

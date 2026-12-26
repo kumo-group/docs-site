@@ -54,7 +54,7 @@ export const authLinks: LinkItemType[] = [
   {
     type: "button",
     text: "Log in",
-    url: "https://console.prisma.io/login",
+    url: "https://console.kumose.cc/login",
     active: "none",
     on: "nav",
     secondary: true,
@@ -66,7 +66,7 @@ export const authLinks: LinkItemType[] = [
   {
     type: "button",
     text: "Sign up",
-    url: "https://console.prisma.io/sign-up",
+    url: "https://console.kumose.cc/sign-up",
     active: "none",
     on: "nav",
     navbarClassName: "max-lg:hidden",
@@ -92,7 +92,7 @@ export function baseOptions(): BaseLayoutProps {
               the site and blog headers use). */}
           <KumoLogoMenu section="docs">
             <Link
-              href="https://www.prisma.io"
+              href="https://dev.kumose.cc"
               aria-label="Kumo home"
               className="mb-0 shrink-0 hover:mb-1 transition-[margin] duration-300 motion-reduce:transition-none"
             >

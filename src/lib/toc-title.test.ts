@@ -19,7 +19,7 @@ test("unwraps a link element to its children", () => {
     "Kumo ORM error reference",
   );
 
-  // No anchor and no href survive: the href is what 404'd on www.prisma.io
+  // No anchor and no href survive: the href is what 404'd on dev.kumose.cc
   // (no /docs basePath) and the <a> is what nested inside the TOC's own link.
   assert.equal(render(title), "<span>Kumo ORM error reference</span>");
 });
