@@ -1,4 +1,3 @@
-import { securityHeaders } from "../../packages/ui/security-headers.mjs";
 import { withMarkdownSuffixes } from "./markdown-redirects.mjs";
 import {
   composerBuild,
@@ -10,6 +9,20 @@ import { withSentryConfig } from "@sentry/nextjs/config";
 import { createMDX } from "fumadocs-mdx/next";
 
 const withMDX = createMDX();
+
+// Security headers owned by this application. The old shared workspace CSP
+// included services that are not necessarily used by this docs site; keep the
+// broadly applicable protections here and add a site-specific CSP separately
+// once all script, frame, image, font, and connect origins have been audited.
+const securityHeaders = [
+  { key: "X-Frame-Options", value: "SAMEORIGIN" },
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  {
+    key: "Strict-Transport-Security",
+    value: "max-age=63072000; includeSubDomains; preload",
+  },
+];
 
 const llmsTxtHeader = {
   key: "Link",
