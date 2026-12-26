@@ -55,8 +55,6 @@ export function useCurrentSection(): SidebarTab | null {
     }
     if (owner) return owner;
 
-    // Pages under no section's path (`/prisma-compute/deploy`, the Getting
-    // Started pages) belong to the section whose menu lists them.
     for (const { tab } of sectionTabs) {
       if (isTabActive(tab, pathname)) return tab;
     }

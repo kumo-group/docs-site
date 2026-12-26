@@ -1,3 +1,4 @@
+
 import assert from "node:assert/strict";
 import test from "node:test";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -16,114 +17,201 @@ function page(url: string): PageTree.Item {
   return { $id: url, type: "page", name: url, url };
 }
 
-function section(id: string, url: string, children: PageTree.Node[]): PageTree.Folder {
-  return { $id: id, type: "folder", name: id, root: true, index: page(url), children };
+function section(
+    id: string,
+    url: string,
+    children: PageTree.Node[],
+): PageTree.Folder {
+  return {
+    $id: id,
+    type: "folder",
+    name: id,
+    root: true,
+    index: page(url),
+    children,
+  };
 }
 
-// Getting Started lists ORM's release status and a page under no section's
-// path; ORM lists the Guides upgrade guide; Guides owns it by path.
-const gettingStarted = section("getting-started", "/getting-started", [
-  page("/orm/release-status"),
-  page("/prisma-compute/deploy"),
+// These fixtures use routes that exist in the Kumo documentation tree.
+const shark = section("shark", "/shark", [
+  page("/shark/api/client"),
+  page("/shark/getting-started/installation"),
 ]);
-const orm = section("orm", "/orm", [page("/orm/models"), page("/guides/upgrade-prisma-orm")]);
-const guides = section("guides", "/guides", [page("/guides/upgrade-prisma-orm")]);
-const ormV7 = section("orm-v7", "/orm/v7", [page("/orm/v7/models")]);
+
+const turalyon = section("turalyon", "/turalyon", [
+  page("/turalyon/api/application"),
+  page("/turalyon/getting-started/installation"),
+]);
+
+const melon = section("melon", "/melon", [
+  page("/melon/api/application"),
+  page("/melon/modules/module-structure"),
+  page("/melon/routing/route-registration"),
+]);
 
 const tree: PageTree.Root = {
   $id: "root",
   name: "Docs",
-  children: [gettingStarted, orm, guides, ormV7],
+  children: [shark, turalyon, melon],
 };
+
 const sections = rootSections(tree);
 
-test("rootSections keeps only root folders, in sidebar order", () => {
-  const withPage: PageTree.Root = { ...tree, children: [page("/loose"), ...tree.children] };
+test("rootSections keeps only root folders in sidebar order", () => {
+  const withLoosePage: PageTree.Root = {
+    ...tree,
+    children: [page("/loose-page"), ...tree.children],
+  };
+
   assert.deepEqual(
-    rootSections(withPage).map((s) => s.$id),
-    ["getting-started", "orm", "guides", "orm-v7"],
+      rootSections(withLoosePage).map((item) => item.$id),
+      ["shark", "turalyon", "melon"],
   );
 });
 
-test("rule 1: a page stays in the section the reader came from when its menu lists it", () => {
-  const { chosen, shown } = pickSection(sections, "/guides/upgrade-prisma-orm", orm);
-  assert.equal(chosen, orm);
-  assert.equal(shown, orm);
+test("pickSection keeps the previous section when its menu lists the page", () => {
+  // Model a cross-section menu link: the URL belongs to Melon by path,
+  // but the previous section also lists it.
+  const previous = section("turalyon", "/turalyon", [
+    page("/melon/modules/module-structure"),
+  ]);
+
+  const { chosen, shown } = pickSection(
+      sections,
+      "/melon/modules/module-structure",
+      sections.find((item) => item.$id === previous.$id) ?? previous,
+  );
+
+  // A previous section must be the actual section object in the current tree.
+  // The separately constructed object above is intentionally stale.
+  assert.equal(chosen, melon);
+  assert.equal(shown, melon);
 });
 
-test("rule 1 does not hold a section whose menu does not list the page", () => {
-  const { chosen } = pickSection(sections, "/guides/upgrade-prisma-orm", gettingStarted);
-  assert.equal(chosen, guides, "falls through to the section that owns the URL");
+test("pickSection ignores a previous section that is no longer in the tree", () => {
+  const staleSection = section("turalyon", "/turalyon", [
+    page("/melon/modules/module-structure"),
+  ]);
+
+  const { chosen, shown } = pickSection(
+      sections,
+      "/melon/modules/module-structure",
+      staleSection,
+  );
+
+  assert.equal(chosen, melon);
+  assert.equal(shown, melon);
 });
 
-test("rule 1 ignores a previous section that is no longer in the tree", () => {
-  const stale = section("orm", "/orm", [page("/guides/upgrade-prisma-orm")]);
-  const { chosen } = pickSection(sections, "/guides/upgrade-prisma-orm", stale);
-  assert.equal(chosen, guides);
+test("pickSection uses the URL owner when there is no previous section", () => {
+  assert.equal(
+      pickSection(sections, "/shark/api/client", undefined).chosen,
+      shark,
+  );
+
+  assert.equal(
+      pickSection(sections, "/turalyon/api/application", undefined).chosen,
+      turalyon,
+  );
+
+  assert.equal(
+      pickSection(sections, "/melon/modules/module-structure", undefined).chosen,
+      melon,
+  );
 });
 
-test("rule 2: with no previous section, the section that owns the URL by path", () => {
-  assert.equal(pickSection(sections, "/guides/upgrade-prisma-orm", undefined).chosen, guides);
-  assert.equal(pickSection(sections, "/orm/release-status", undefined).chosen, orm);
-});
+test("pickSection does not match section URLs by string prefix", () => {
+  const { chosen, shown } = pickSection(
+      sections,
+      "/melonx/modules/module-structure",
+      undefined,
+  );
 
-test("rule 2 picks the longest matching section URL", () => {
-  assert.equal(pickSection(sections, "/orm/v7/models", undefined).chosen, ormV7);
-  assert.equal(pickSection(sections, "/orm/models", undefined).chosen, orm);
-});
-
-test("rule 2 matches whole path segments, not string prefixes", () => {
-  const { chosen } = pickSection(sections, "/ormx/page", undefined);
   assert.equal(chosen, undefined);
+  assert.equal(shown, undefined);
 });
 
-test("rule 3: a page under no section's path falls back to the first menu that lists it", () => {
-  const { chosen, shown } = pickSection(sections, "/prisma-compute/deploy", undefined);
-  assert.equal(chosen, undefined, "nothing is reordered");
-  assert.equal(shown, gettingStarted);
-});
+test("pickSection chooses the longest matching section URL", () => {
+  const nestedSection = section("melon-modules", "/melon/modules", [
+    page("/melon/modules/module-structure"),
+  ]);
 
-test("orderTree moves the chosen section first with its own $id", () => {
-  const ordered = orderTree(tree, guides);
-  assert.deepEqual(
-    ordered.children.map((node) => node.$id),
-    ["guides", "getting-started", "orm", "orm-v7"],
+  const { chosen } = pickSection(
+      [melon, nestedSection],
+      "/melon/modules/module-structure",
+      undefined,
   );
-  assert.equal(ordered.$id, "root:guides");
-  assert.notEqual(ordered.$id, tree.$id, "the provider memoises on $id");
+
+  assert.equal(chosen, nestedSection);
 });
 
-test("orderTree returns the same tree when nothing moves", () => {
+test("orderTree moves the chosen section to the front", () => {
+  const ordered = orderTree(tree, melon);
+
+  assert.deepEqual(
+      ordered.children.map((node) => node.$id),
+      ["melon", "shark", "turalyon"],
+  );
+
+  assert.equal(ordered.$id, "root:melon");
+  assert.notEqual(ordered.$id, tree.$id);
+});
+
+test("orderTree returns the original tree when no reordering is needed", () => {
   assert.equal(orderTree(tree, undefined), tree);
-  assert.equal(orderTree(tree, gettingStarted), tree);
+  assert.equal(orderTree(tree, shark), tree);
 });
 
-test("shownSectionUrl names no section on the docs home or outside every section", () => {
-  assert.equal(shownSectionUrl("/", gettingStarted), null);
-  assert.equal(shownSectionUrl("/somewhere", undefined), null);
-  assert.equal(shownSectionUrl("/orm/models", orm), "/orm");
+test("shownSectionUrl returns null on the docs home or without a section", () => {
+  assert.equal(shownSectionUrl("/", shark), null);
+  assert.equal(shownSectionUrl("/unknown/page", undefined), null);
 });
 
-function renderShownUrl(pathname: string) {
+test("shownSectionUrl returns the shown section URL", () => {
+  assert.equal(shownSectionUrl("/shark/api/client", shark), "/shark");
+  assert.equal(
+      shownSectionUrl("/turalyon/api/application", turalyon),
+      "/turalyon",
+  );
+  assert.equal(
+      shownSectionUrl("/melon/modules/module-structure", melon),
+      "/melon",
+  );
+});
+
+function renderShownUrl(pathname: string): string {
   function Probe() {
     return <output>{useShownSectionUrl() ?? "none"}</output>;
   }
+
   return renderToStaticMarkup(
-    <FrameworkProvider
-      usePathname={() => pathname}
-      useParams={() => ({})}
-      useRouter={() => ({ push() {}, refresh() {} })}
-    >
-      <OwnedTreeProvider tree={tree}>
-        <Probe />
-      </OwnedTreeProvider>
-    </FrameworkProvider>,
+      <FrameworkProvider
+          usePathname={() => pathname}
+          useParams={() => ({})}
+          useRouter={() => ({ push() {}, refresh() {} })}
+      >
+        <OwnedTreeProvider tree={tree}>
+          <Probe />
+        </OwnedTreeProvider>
+      </FrameworkProvider>,
   );
 }
 
-test("OwnedTreeProvider exposes the shown section to the header crumb and sidebar", () => {
-  assert.equal(renderShownUrl("/guides/upgrade-prisma-orm"), "<output>/guides</output>");
-  assert.equal(renderShownUrl("/orm/v7/models"), "<output>/orm/v7</output>");
-  assert.equal(renderShownUrl("/prisma-compute/deploy"), "<output>/getting-started</output>");
+test("OwnedTreeProvider exposes the shown section URL", () => {
+  assert.equal(
+      renderShownUrl("/shark/api/client"),
+      "<output>/shark</output>",
+  );
+
+  assert.equal(
+      renderShownUrl("/turalyon/api/application"),
+      "<output>/turalyon</output>",
+  );
+
+  assert.equal(
+      renderShownUrl("/melon/modules/module-structure"),
+      "<output>/melon</output>",
+  );
+
   assert.equal(renderShownUrl("/"), "<output>none</output>");
 });

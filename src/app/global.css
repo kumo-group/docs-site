@@ -565,7 +565,7 @@ body {
   --shell-ground: lab(96.508% -0.079751 -1.09795); /* Eclipse --canvas */
   --shell-card: #ffffff; /* Eclipse --background */
   --shell-card-edge: #e4e4de; /* Eclipse --border-weak, as the Console's card edge */
-  /* Eclipse's colours, copied by value until prisma/eclipse#16 ships them.
+  /* Eclipse's colours, copied by value until kumo/eclipse#16 ships them.
      The sidebar, the version toggle and the concept animations all read
      these. */
   --eclipse-foreground: #1a1a19;

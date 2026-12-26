@@ -115,7 +115,6 @@ export function useShownSectionUrl(): string | null {
  * 2. Otherwise the section that owns the URL by its path: `/guides/...` is
  *    Guides. This covers direct visits, search and in-page links.
  * 3. Otherwise the framework's own search (pages under no section's path,
- *    such as `/prisma-compute/deploy`, which Getting Started lists).
  *
  * The chosen section is searched first (by moving it to the front of the
  * tree), so the tree path, the page breadcrumb and the sidebar all follow it.

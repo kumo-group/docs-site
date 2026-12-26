@@ -32,8 +32,6 @@ function InlineCode({ text }: { text: string }) {
     <>
       {parts.map((part, i) =>
         i % 2 === 1 ? (
-          // The docs' hairline inline-code chip (global.css), and a command
-          // never splits across lines ("npx" / "create-prisma@stable").
           <code
             key={i}
             className="whitespace-nowrap rounded border border-fd-foreground/[0.09] bg-fd-foreground/[0.025] px-1 font-mono text-[0.875em] text-fd-foreground"
