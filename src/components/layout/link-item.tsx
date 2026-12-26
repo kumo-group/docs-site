@@ -51,7 +51,7 @@ interface WithHref {
   preserveDocsVersion?: boolean;
   /**
    * Optional list of paths that make this link active (exact or nested).
-   * Use for catch-all links that should be active on e.g. `/`, `/prisma-orm/*`, `/prisma-postgres/*`.
+   * Use for catch-all links that should be active on e.g. `/`, `/orm/*`, `/postgres/*`.
    * When set, this overrides the default active behavior based on `url` and `active`.
    */
   activePaths?: string[];

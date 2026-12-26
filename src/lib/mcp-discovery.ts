@@ -9,7 +9,7 @@ export const mcpDiscoveryDocument = {
   url: "https://mcp.kumose.cc/mcp",
   servers: [
     {
-      name: "prisma",
+      name: "Kumo",
       url: "https://mcp.kumose.cc/mcp",
       transport: "http",
       authentication: "oauth",

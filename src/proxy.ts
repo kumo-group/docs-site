@@ -16,8 +16,8 @@ export function proxy(request: NextRequest) {
   url.pathname = rewritePathname;
 
   const requestHeaders = new Headers(request.headers);
-  requestHeaders.set("x-prisma-agent-markdown", signal);
-  requestHeaders.set("x-prisma-agent-markdown-path", request.nextUrl.pathname);
+  requestHeaders.set("x-kumo-agent-markdown", signal);
+  requestHeaders.set("x-kumo-agent-markdown-path", request.nextUrl.pathname);
 
   console.info("docs:agent_markdown_rewrite", {
     path: request.nextUrl.pathname,
@@ -29,7 +29,7 @@ export function proxy(request: NextRequest) {
       headers: requestHeaders,
     },
   });
-  response.headers.set("x-prisma-agent-markdown", signal);
+  response.headers.set("x-kumo-agent-markdown", signal);
   // A CDN 304 for this URL carries this `Vary`, not the Markdown route's (which
   // only a 200 carries), so both name the two request headers the rendition is
   // picked by. Append, never set: Next's own RSC `Vary` must survive. See

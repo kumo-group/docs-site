@@ -3,11 +3,6 @@ import "@kumo-group/docs-ui/search.css";
 import { Provider } from "@/components/provider";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@kumo-group/docs-ui/lib/cn";
-import {
-  AGENT_RETRIEVAL_NOTE_LEAD,
-  AGENT_RETRIEVAL_NOTE_REST,
-  AGENT_RETRIEVAL_REQUEST,
-} from "@/lib/agent-retrieval";
 import { getBaseUrl, withDocsBasePath } from "@/lib/urls";
 import "./global.css";
 import localFont from "next/font/local";
@@ -136,11 +131,8 @@ export default function Layout({ children }: { children: ReactNode }) {
             keeps it out of the HTML/markdown parity comparison; aria-hidden and
             tabIndex={-1} keep it away from screen readers and the tab order
             (audits read the raw HTML, not the accessibility tree).
-            The last sentence advertises the retrieval endpoint (see
-            lib/agent-retrieval.ts). It is text, not a link, so crawlers do not
-            follow it, and React escapes the <question> placeholder, which
-            would otherwise parse as an element and vanish. data-nosnippet
-            keeps the note out of search-result snippets. */}
+            The directive links to llms.txt and the Markdown version of each
+            page. data-nosnippet keeps it out of search-result snippets. */}
         <div
           data-markdown-ignore
           data-nosnippet
@@ -162,9 +154,7 @@ export default function Layout({ children }: { children: ReactNode }) {
             {llmsTxtUrl}
           </a>
           {". A markdown version of every docs page is available by appending "}
-          <code>.md</code> to its URL. {AGENT_RETRIEVAL_NOTE_LEAD}{" "}
-          <code>{AGENT_RETRIEVAL_REQUEST}</code>
-          {AGENT_RETRIEVAL_NOTE_REST}
+          <code>.md</code> to its URL.
         </div>
         {/* Skip link: the first tab stop, hidden until focused, so keyboard
             readers can jump past the banner, header and sidebar (about 37

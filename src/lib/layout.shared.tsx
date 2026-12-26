@@ -23,10 +23,19 @@ import { KumoLogoMenu } from "@kumo-group/docs-ui/components/kumo-logo-menu";
 // (apps/site/public/brand-kit/logo-mark/logo-mark.svg).
 export const logo = (
   <>
-    <Image alt="Kumo" src={logoLight} aria-hidden className="h-7 w-auto shrink-0 dark:hidden" />
+    <Image
+      alt="Kumo"
+      src={logoLight}
+      width={112}
+      height={28}
+      aria-hidden
+      className="h-7 w-auto shrink-0 dark:hidden"
+    />
     <Image
       alt="Kumo"
       src={logoDark}
+      width={112}
+      height={28}
       aria-hidden
       className="hidden h-7 w-auto shrink-0 dark:block"
     />
@@ -81,53 +90,59 @@ export function baseOptions(): BaseLayoutProps {
           {/* The wordmark is what gives way when the navbar runs out of room:
               below `lg` the lockup swaps for the square mark, which costs ~28px
               instead of ~110px, so the crumb keeps `docs / <section>` at every
-              width instead of truncating the section name. `lg:contents` so the
-              two lockup files still lay out as direct children of the link,
-              and `shrink-0` so a full bar clips the crumb instead of squashing
-              the logo out of proportion. An image-only anchor reads as an
-              empty link to crawlers, so the link carries both an aria-label
-              (for assistive tech) and a visually hidden text node (for
-              text-only crawlers). */}
-          {/* Right-clicking the logo opens the shared brand menu (the same one
+  width instead of truncating the section name. `lg:contents` so the
+  two lockup files still lay out as direct children of the link,
+  and `shrink-0` so a full bar clips the crumb instead of squashing
+  the logo out of proportion. An image-only anchor reads as an
+  empty link to crawlers, so the link carries both an aria-label
+  (for assistive tech) and a visually hidden text node (for
+  text-only crawlers). */}
+  {/* Right-clicking the logo opens the shared brand menu (the same one
               the site and blog headers use). */}
-          <KumoLogoMenu section="docs">
-            <Link
-              href="https://dev.kumose.cc"
-              aria-label="Kumo home"
-              className="mb-0 shrink-0 hover:mb-1 transition-[margin] duration-300 motion-reduce:transition-none"
-            >
-              <span className="max-lg:hidden lg:contents">{logo}</span>
-              <Image
-                alt="Kumo"
-                src={logoMark}
-                aria-hidden
-                className="h-7 w-auto shrink-0 lg:hidden"
-              />
-              <span className="sr-only">Kumo home</span>
-            </Link>
-          </KumoLogoMenu>
-          {/* A light, faint slash: it separates the two halves of the lockup
+  <KumoLogoMenu section="docs">
+    <Link
+        href="https://dev.kumose.cc"
+        aria-label="Kumo home"
+        className="mb-0 shrink-0 hover:mb-1 transition-[margin] duration-300 motion-reduce:transition-none"
+    >
+      <span className="max-lg:hidden lg:contents">{logo}</span>
+      <Image
+          alt="Kumo"
+          src={logoMark}
+          width={28}
+          height={28}
+          aria-hidden
+          className="h-7 w-auto shrink-0 lg:hidden"
+      />
+      <span className="sr-only">Kumo home</span>
+    </Link>
+  </KumoLogoMenu>
+  {/* A light, faint slash: it separates the two halves of the lockup
               without drawing the eye. */}
-          <span className="font-light text-fd-foreground/30" aria-hidden="true">
+  <span
+      className="font-light text-fd-foreground/30"
+      aria-hidden="true"
+  >
             /
           </span>
-          {/* The visible wordmark stays "docs"; the hidden text makes the
+  {/* The visible wordmark stays "docs"; the hidden text makes the
               anchor specific rather than one more generic "docs" link. */}
-          <DocsHomeLink aria-label="Kumo documentation home">
-            {/* The shared sub-brand lockup (handbook, eclipse): monospace, in the
+  <DocsHomeLink aria-label="Kumo documentation home">
+    {/* The shared sub-brand lockup (handbook, eclipse): monospace, in the
                 wordmark's own black / white at medium weight so the two read
                 as one mark rather than a grey label beside it. */}
-            <span className="block translate-y-px font-mono text-lg font-medium text-black dark:text-white">
+    <span className="block translate-y-px font-mono text-lg font-medium text-black dark:text-white">
               docs
             </span>
-            <span className="sr-only">Kumo documentation home</span>
-          </DocsHomeLink>
-          {/* The section the reader is in: `Kumo / docs / ORM`. */}
-          <NavBreadcrumb />
-        </>
-      ),
-      transparentMode: "none",
-    },
-    githubUrl: "https://pris.ly/github?utm_source=docs&utm_medium=navbar",
-  };
+    <span className="sr-only">Kumo documentation home</span>
+  </DocsHomeLink>
+  {/* The section the reader is in: `Kumo / docs / ORM`. */}
+  <NavBreadcrumb />
+</>
+),
+transparentMode: "none",
+},
+githubUrl:
+    "https://pris.ly/github?utm_source=docs&utm_medium=navbar",
+};
 }

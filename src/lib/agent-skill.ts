@@ -5,7 +5,7 @@
  * the Kumo Postgres quickstart and content/docs/ai/tools/mcp-server.mdx.
  */
 export const agentSkillMarkdown = `---
-name: prisma
+name: kumo
 description: Set up and use Kumo ORM with Kumo Postgres — define a schema, run migrations, generate Kumo Client, and query a PostgreSQL database in TypeScript. Includes the remote Kumo MCP server for managing databases, Compute deployments, and Object Storage.
 license: Apache-2.0
 compatibility: Node.js and TypeScript projects using Kumo ORM (Kumo Client) and Kumo Postgres.

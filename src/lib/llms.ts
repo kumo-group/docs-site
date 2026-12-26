@@ -1,4 +1,3 @@
-import { buildAgentRetrievalSection } from "./agent-retrieval";
 import { getPageTitleText } from "./page-title";
 import { withDocsBasePath } from "./urls";
 
@@ -440,8 +439,6 @@ ${otherPagesList}`
 >
 > First, fetch https://dev.kumose.cc/changelog.md to check for recent or relevant breaking changes,
 > then look up the relevant topic in the documentation below.
-
-${buildAgentRetrievalSection()}
 
 > This index links to per-area indexes below. Each area index lists its pages with descriptions.
 > Append \`.md\` to any docs page URL to fetch its Markdown. Legacy Kumo ORM v6 pages are listed under
