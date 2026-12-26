@@ -51,4 +51,4 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       }),
   );
 }
-import { pageContent } from "@prisma-docs/ui/lib/page-content";
+import { pageContent } from "@kumo-group/docs-ui/lib/page-content";

@@ -1,7 +1,7 @@
 "use client";
 import { useMemo, useState } from "react";
-import { CodeBlock, Pre } from "@prisma/eclipse";
-import { cn } from "@prisma-docs/ui/lib/cn";
+import { CodeBlock, Pre } from "@kumo-group/eclipse";
+import { cn } from "@kumo-group/docs-ui/lib/cn";
 import { withDocsBasePath } from "@/lib/urls";
 
 const CONSOLE_CLONE_URL = "https://console.prisma.io/new/clone";

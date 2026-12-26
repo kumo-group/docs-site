@@ -4,7 +4,7 @@ import { authLinks, baseOptions, links } from "@/lib/layout.shared";
 import type { LinkItemType } from "@/components/layout/link-item";
 import { DocsLayout } from "@/components/layout/notebook";
 import { StatusIndicator } from "@/components/status-indicator";
-import { cn } from "@prisma-docs/ui/lib/cn";
+import { cn } from "@kumo-group/docs-ui/lib/cn";
 import { getPageBadges } from "@/lib/page-badges";
 import { BadgeProvider, SidebarBadgeItem } from "@/components/sidebar-badge-provider";
 import { getOrmVersions } from "@/lib/version";

@@ -1,5 +1,5 @@
 "use client";
-import { UnifiedSearchDialog } from "@prisma-docs/ui/components/unified-search";
+import { UnifiedSearchDialog } from "@kumo-group/docs-ui/components/unified-search";
 import type { SharedProps } from "fumadocs-ui/components/dialog/search";
 import posthog from "posthog-js";
 

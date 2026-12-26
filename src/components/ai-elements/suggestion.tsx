@@ -1,6 +1,6 @@
 "use client";
 
-import { cn } from "@prisma-docs/ui/lib/cn";
+import { cn } from "@kumo-group/docs-ui/lib/cn";
 import type { ComponentProps } from "react";
 import { buttonVariants } from "@/components/ui/button";
 

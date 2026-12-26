@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, relative } from "node:path";
 import test from "node:test";
-import { colorizeKumoOutput } from "@prisma-docs/ui/mdx/prisma-output-colors";
+import { colorizeKumoOutput } from "@kumo-group/docs-ui/mdx/prisma-output-colors";
 
 const DOCS = join(import.meta.dirname, "../../content/docs");
 const SNAPSHOT = join(import.meta.dirname, "prisma-output-colors.snapshot.txt");

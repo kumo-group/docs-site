@@ -1,5 +1,5 @@
 import type { ComponentProps, ReactNode } from "react";
-import { cn } from "@prisma-docs/ui/lib/cn";
+import { cn } from "@kumo-group/docs-ui/lib/cn";
 import { Edit, Text } from "lucide-react";
 import { T } from "@fuma-translate/react";
 import {

@@ -1,6 +1,6 @@
 "use client";
 
-import { cn } from "@prisma-docs/ui/lib/cn";
+import { cn } from "@kumo-group/docs-ui/lib/cn";
 import { motion } from "motion/react";
 import { type CSSProperties, type ElementType, type JSX, memo, useMemo } from "react";
 

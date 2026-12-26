@@ -1,4 +1,4 @@
-import { createNewsletterRoute } from "@prisma-docs/ui/lib/newsletter-route";
+import { createNewsletterRoute } from "@kumo-group/docs-ui/lib/newsletter-route";
 
 export const dynamic = "force-dynamic";
 

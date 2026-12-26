@@ -1,10 +1,10 @@
 @import "tailwindcss";
-@import "@prisma-docs/ui/brand-texture.css";
-@import "@prisma/eclipse/styles/globals.css";
+@import "@kumo-group/docs-ui/brand-texture.css";
+@import "@kumo-group/eclipse/styles/globals.css";
 @import "fumadocs-ui/css/shadcn.css";
 @import "fumadocs-ui/css/preset.css";
 @import "fumadocs-openapi/css/preset.css";
-@import "@prisma-docs/ui/styles";
+@import "@kumo-group/docs-ui/styles";
 @source "../../node_modules/streamdown/dist/*.js";
 
 /* Sora and the code face retain their Next font variables. Inter is one
@@ -36,7 +36,7 @@ h6 {
   letter-spacing: normal;
 }
 
-/* Body weight for the docs. `@prisma/eclipse` sets 380 in @layer base (Inter
+/* Body weight for the docs. `@kumo-group/eclipse` sets 380 in @layer base (Inter
    reads darker than SF at 400 in UI), and `fumadocs-ui/css/preset.css` also
    writes `body` in that layer, so the docs restate it unlayered here. The docs
    use the regular 400: long-form reading at 380 looked faint, worst in dark
@@ -45,7 +45,7 @@ body {
   font-weight: 400;
 }
 
-/* `.stretch-display` (from `@prisma-docs/ui`, out of scope for this rebrand)
+/* `.stretch-display` (from `@kumo-group/docs-ui`, out of scope for this rebrand)
    drives the Mona Sans VF `wdth`/`wght` axes. Sora has neither, so the axis
    settings are cleared and the brand display weight applied instead. */
 .stretch-display {
@@ -56,7 +56,7 @@ body {
 /* ---------------------------------------------------------------------------
    App chrome retheme — remap the shadcn/fumadocs shell variables onto prism.
 
-   `@prisma-docs/ui` (out of scope for this rebrand: apps/site, apps/blog and
+   `@kumo-group/docs-ui` (out of scope for this rebrand: apps/site, apps/blog and
    apps/docs consume it) still ships the previous identity in these variables —
    teal #16a394 accents, a #131420 blue-navy dark, and cool blue-gray text. The
    package cannot be edited, so the app remaps the same variable names here.

@@ -1,4 +1,4 @@
-import { cn } from "@prisma-docs/ui/lib/cn";
+import { cn } from "@kumo-group/docs-ui/lib/cn";
 
 // Ported from apps/site-redesign/src/components/brand/prism-ray.tsx — the
 // canonical triple-band ray: cyan / yellow / red brand anchors, stacked

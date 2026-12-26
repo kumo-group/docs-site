@@ -3,12 +3,12 @@ import { NavBreadcrumb } from "@/components/layout/nav-breadcrumb";
 import type { LinkItemType } from "@/components/layout/link-item";
 import type { BaseLayoutProps } from "@/components/layout/shared";
 import Image from "next/image";
-import logoLight from "@prisma-docs/ui/assets/brand/logo/full-color.svg";
-import logoDark from "@prisma-docs/ui/assets/brand/logo/full-color-white.svg";
-import logoMark from "@prisma-docs/ui/assets/brand/logo/mark.svg";
+import logoLight from "@kumo-group/docs-ui/assets/brand/logo/full-color.svg";
+import logoDark from "@kumo-group/docs-ui/assets/brand/logo/full-color-white.svg";
+import logoMark from "@kumo-group/docs-ui/assets/brand/logo/mark.svg";
 import { DiscordIcon } from "@/components/icons/discord";
 import Link from "next/link";
-import { KumoLogoMenu } from "@prisma-docs/ui/components/prisma-logo-menu";
+import { KumoLogoMenu } from "@kumo-group/docs-ui/components/kumo-logo-menu";
 
 // The full-colour lockup (prism mark + wordmark) from the redesign. Two files
 // rather than one recoloured file: the wordmark is solid black in the light

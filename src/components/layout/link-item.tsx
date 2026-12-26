@@ -3,7 +3,7 @@ import { type ComponentProps, type ReactNode, useEffect, useState } from "react"
 import { usePathname } from "fumadocs-core/framework";
 import { isActive, isActiveAny } from "../../lib/urls";
 import { getVersionedNavPathname } from "../../lib/version";
-import { getUtmParams, hasUtmParams } from "@prisma-docs/ui/lib/utm";
+import { getUtmParams, hasUtmParams } from "@kumo-group/docs-ui/lib/utm";
 import Link from "fumadocs-core/link";
 
 function useUtmHref(base: string): string {

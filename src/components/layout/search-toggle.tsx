@@ -3,7 +3,7 @@ import { type ComponentProps, Fragment } from "react";
 import { Search } from "lucide-react";
 import { useSearchContext } from "@fumadocs/base-ui/contexts/search";
 import { useTranslations } from "@fuma-translate/react";
-import { cn } from "@prisma-docs/ui/lib/cn";
+import { cn } from "@kumo-group/docs-ui/lib/cn";
 import { type ButtonProps, buttonVariants } from "../ui/button";
 
 interface SearchToggleProps extends Omit<ComponentProps<"button">, "color">, ButtonProps {

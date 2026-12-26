@@ -3,7 +3,7 @@
 import { SparklesIcon } from "lucide-react";
 import posthog from "posthog-js";
 import { useEffect, useState, type ComponentProps } from "react";
-import { cn } from "@prisma-docs/ui/lib/cn";
+import { cn } from "@kumo-group/docs-ui/lib/cn";
 import { useAIChatContext } from "@/hooks/use-ai-chat";
 import { preloadAIChat } from "@/components/ai-chat-sidebar";
 

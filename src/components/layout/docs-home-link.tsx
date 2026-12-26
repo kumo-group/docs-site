@@ -2,7 +2,7 @@
 
 import Link from "fumadocs-core/link";
 import type { ComponentProps } from "react";
-import { cn } from "@prisma-docs/ui/lib/cn";
+import { cn } from "@kumo-group/docs-ui/lib/cn";
 
 /** The "docs" wordmark in the header: back to the docs home. */
 export function DocsHomeLink({ className, ...props }: ComponentProps<typeof Link>) {

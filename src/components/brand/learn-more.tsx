@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { cn } from "@prisma-docs/ui/lib/cn";
+import { cn } from "@kumo-group/docs-ui/lib/cn";
 import { withDocsBasePath } from "@/lib/urls";
 import { ArrowRightBold } from "@/components/icons/forma";
 

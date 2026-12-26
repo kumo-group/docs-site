@@ -1,10 +1,10 @@
 "use client";
 
-import { cn } from "@prisma-docs/ui/lib/cn";
+import { cn } from "@kumo-group/docs-ui/lib/cn";
 import type { ComponentProps, HTMLAttributes } from "react";
 import { memo } from "react";
 import { buttonVariants } from "@/components/ui/button";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@prisma-docs/ui/components/tooltip";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@kumo-group/docs-ui/components/tooltip";
 import { Streamdown } from "streamdown";
 import { code } from "@streamdown/code";
 

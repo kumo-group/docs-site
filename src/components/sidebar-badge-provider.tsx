@@ -2,7 +2,7 @@
 import { createContext, use, type FC, type ReactNode } from "react";
 import type * as PageTree from "fumadocs-core/page-tree";
 import { SidebarItem } from "@/components/layout/notebook/sidebar";
-import { Badge } from "@prisma/eclipse";
+import { Badge } from "@kumo-group/eclipse";
 import type { BadgeType } from "@/lib/badge-types";
 
 export type { BadgeType };

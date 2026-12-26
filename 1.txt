@@ -1,0 +1,12 @@
+cyclone@caucy docs-site % >....                                                                                                                                       
+node_modules/.pnpm/shiki@4.8.2/node_modules/shiki/dist/langs/glimmer-js.d.mts
+1:import { LanguageRegistration } from '@shikijs/core';declare const reg: LanguageRegistration[];export default reg
+
+node_modules/.pnpm/shiki@4.8.2/node_modules/shiki/dist/langs/mikrotik.d.mts
+1:import { LanguageRegistration } from '@shikijs/core';declare const reg: LanguageRegistration[];export default reg
+
+node_modules/.pnpm/shiki@4.8.2/node_modules/shiki/dist/langs/macaulay2.d.mts
+1:import { LanguageRegistration } from '@shikijs/core';declare const reg: LanguageRegistration[];export default reg
+cyclone@caucy docs-site %
+zsh: parse error near `|'
+cyclone@caucy docs-site % 

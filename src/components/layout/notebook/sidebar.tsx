@@ -1,6 +1,6 @@
 "use client";
 import * as Base from "../sidebar/base";
-import { cn } from "@prisma-docs/ui/lib/cn";
+import { cn } from "@kumo-group/docs-ui/lib/cn";
 import {
   type ComponentProps,
   type CSSProperties,

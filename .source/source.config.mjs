@@ -395,6 +395,11 @@ var docs = defineDocs({
     })
   }
 });
+var prismaOutputLanguage = {
+  name: "prisma-output",
+  scopeName: "source.prisma-output",
+  patterns: []
+};
 var source_config_default = defineConfig({
   // Dates come from cache/last-modified.json, written before the build from
   // full git history (fetched when the build host has none); see
@@ -402,7 +407,10 @@ var source_config_default = defineConfig({
   plugins: [lastModified({ versionControl: docsLastModified })],
   mdxOptions: {
     // Class-based Shiki token colours instead of a style attribute per token.
-    rehypeCodeOptions,
+    rehypeCodeOptions: {
+      ...rehypeCodeOptions,
+      langs: [...rehypeCodeOptions.langs ?? [], prismaOutputLanguage]
+    },
     remarkPlugins: [
       remarkDirective,
       [

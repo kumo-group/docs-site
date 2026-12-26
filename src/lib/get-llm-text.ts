@@ -1,4 +1,4 @@
-import { pageContent } from "@prisma-docs/ui/lib/page-content";
+import { pageContent } from "@kumo-group/docs-ui/lib/page-content";
 import { AGENT_RETRIEVAL_MARKDOWN_NOTE } from "@/lib/agent-retrieval";
 import { decodeStrayPunctuationReferences } from "@/lib/llm-character-references";
 import { source } from "@/lib/source";

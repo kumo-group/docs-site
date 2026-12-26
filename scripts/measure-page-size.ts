@@ -35,7 +35,7 @@ import matter from "gray-matter";
 import { loader } from "fumadocs-core/source";
 import { rehypeCode, rehypeCodeDefaultOptions } from "fumadocs-core/mdx-plugins";
 import { hastToHtml } from "shiki/core";
-import { rehypeCodeOptions } from "@prisma-docs/ui/mdx/rehype-code-options";
+import { rehypeCodeOptions } from "@kumo-group/docs-ui/mdx/rehype-code-options";
 import { trimPageTreeForClient } from "../src/lib/client-page-tree";
 
 const CONTENT_DIR = path.join(fileURLToPath(new URL("../", import.meta.url)), "content/docs");

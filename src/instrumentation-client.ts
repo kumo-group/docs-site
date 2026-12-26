@@ -1,14 +1,14 @@
-import { POSTHOG_API_HOST } from "@prisma-docs/ui/lib/posthog-config";
-import { captureBrowserAcquisition } from "@prisma-docs/ui/lib/acquisition.browser";
+import { POSTHOG_API_HOST } from "@kumo-group/docs-ui/lib/posthog-config";
+import { captureBrowserAcquisition } from "@kumo-group/docs-ui/lib/acquisition.browser";
 import posthog from "posthog-js";
 import * as Sentry from "@sentry/nextjs";
-import { hasAnalyticsConsent, onAnalyticsConsentChange } from "@prisma-docs/ui/lib/consent";
-import { getPaidPersonProperties, onAttributionChange } from "@prisma-docs/ui/lib/attribution";
+import { hasAnalyticsConsent, onAnalyticsConsentChange } from "@kumo-group/docs-ui/lib/consent";
+import { getPaidPersonProperties, onAttributionChange } from "@kumo-group/docs-ui/lib/attribution";
 import {
   readStoredUtmAttribution,
   UTM_ATTRIBUTION_STORAGE_KEY,
   type UtmAttribution,
-} from "@prisma-docs/ui/lib/utm";
+} from "@kumo-group/docs-ui/lib/utm";
 
 const SUPER_PROPERTIES = {
   site_name: "mono-docs",

@@ -1,8 +1,8 @@
 import { preload } from "react-dom";
-import "@prisma-docs/ui/search.css";
+import "@kumo-group/docs-ui/search.css";
 import { Provider } from "@/components/provider";
 import { buttonVariants } from "@/components/ui/button";
-import { cn } from "@prisma-docs/ui/lib/cn";
+import { cn } from "@kumo-group/docs-ui/lib/cn";
 import {
   AGENT_RETRIEVAL_NOTE_LEAD,
   AGENT_RETRIEVAL_NOTE_REST,
@@ -16,12 +16,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Link from "next/link";
 import Script from "next/script";
-import { FontAwesomeScript as EclipseFA } from "@prisma/eclipse";
-import { GoogleTagManager } from "@prisma-docs/ui/components/google-tag-manager";
-import { OpenAiPixel } from "@prisma-docs/ui/components/openai-pixel";
-import { FreebuffPixel } from "@prisma-docs/ui/components/freebuff-pixel";
-import { ToltScript } from "@prisma-docs/ui/components/tolt-script";
-import { PromptwatchScript } from "@prisma-docs/ui/components/promptwatch-script";
+import { FontAwesomeScript as EclipseFA } from "@kumo-group/eclipse";
 import { Banner } from "fumadocs-ui/components/banner";
 import { ArrowRightIcon } from "lucide-react";
 
@@ -32,7 +27,7 @@ import { ArrowRightIcon } from "lucide-react";
 // latin-ext subset is served by the plain "Sora" @font-face in the package's
 // fonts.css, which sits directly behind this variable in the family stack.
 const sora = localFont({
-  src: "../../../../packages/eclipse/src/static/fonts/SoraVF-latin.woff2",
+  src: "../../node_modules/@kumo-group/eclipse/dist/static/fonts/SoraVF-latin.woff2",
   weight: "100 800",
   style: "normal",
   variable: "--font-sora",
@@ -41,7 +36,7 @@ const sora = localFont({
 
 // Code face — unchanged by the rebrand.
 const monaSansMono = localFont({
-  src: "../../../../packages/eclipse/src/static/fonts/MonaSansMonoVF.woff2",
+  src: "../../node_modules/@kumo-group/eclipse/dist/static/fonts/MonaSansMonoVF.woff2",
   variable: "--font-mona-mono",
   display: "swap",
   weight: "200 900",
@@ -78,7 +73,7 @@ export default function Layout({ children }: { children: ReactNode }) {
   // Next font family or duplicate binary. Body text must not swap line wraps.
   preload(
     new URL(
-      "../../../../packages/eclipse/src/static/fonts/subsets/InterVariable-latin.woff2",
+      "../../node_modules/@kumo-group/eclipse/dist/static/fonts/subsets/InterVariable-latin.woff2",
       import.meta.url,
     ).href,
     { as: "font", type: "font/woff2", crossOrigin: "anonymous", fetchPriority: "high" },
@@ -117,17 +112,7 @@ export default function Layout({ children }: { children: ReactNode }) {
           src="https://cdn-cookieyes.com/client_data/96980f76df67ad5235fc3f0d/script.js"
           strategy="afterInteractive"
         />
-        {/* Google Tag Manager — consent-gated; activates only after CookieYes analytics consent */}
-        <GoogleTagManager section="docs" />
-        {/* ChatGPT ads pixel, consent-gated on the CookieYes advertisement category */}
-        <OpenAiPixel />
-        {/* Freebuff ads pixel: queue stub always, tag only with advertisement consent */}
-        <FreebuffPixel />
-        {/* Tolt affiliate tracking: tolt.js only with analytics consent */}
-        <ToltScript />
-        {/* Promptwatch visitor analytics — cookieless, loaded without a consent gate */}
-        <PromptwatchScript />
-        {/* FontAwesome — icons are non-critical; explicit strategy avoids
+                                                {/* FontAwesome — icons are non-critical; explicit strategy avoids
             Next.js silently defaulting to afterInteractive without a source hint */}
         <Script
           src={EclipseFA}

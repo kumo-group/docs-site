@@ -1,6 +1,6 @@
 "use client";
 
-import { CodeBlock as EclipseCodeBlock, type CodeBlockProps } from "@prisma/eclipse";
+import { CodeBlock as EclipseCodeBlock, type CodeBlockProps } from "@kumo-group/eclipse";
 import { useEffect, useRef, useState } from "react";
 
 /**

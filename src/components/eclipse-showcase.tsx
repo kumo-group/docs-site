@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Button } from "@prisma/eclipse";
+import { Button } from "@kumo-group/eclipse";
 
 export function EclipseShowcase() {
   const [isDark, setIsDark] = React.useState(false);

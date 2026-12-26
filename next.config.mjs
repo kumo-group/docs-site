@@ -1,10 +1,4 @@
 import { withMarkdownSuffixes } from "./markdown-redirects.mjs";
-import {
-  composerBuild,
-  composerNextConfig,
-  composerPublicDocumentHeaders,
-} from "../../composer/next-config.mjs";
-import { fileURLToPath } from "node:url";
 import { withSentryConfig } from "@sentry/nextjs/config";
 import { createMDX } from "fumadocs-mdx/next";
 
@@ -55,7 +49,6 @@ const allowedDevOrigins = (process.env.ALLOWED_DEV_ORIGINS ?? "localhost,127.0.0
 /** @type {import('next').NextConfig} */
 const config = {
   poweredByHeader: false,
-  ...composerNextConfig,
   async redirects() {
     const redirects = [
       {
@@ -1597,18 +1590,11 @@ const config = {
   },
   basePath: "/docs",
   assetPrefix: "/docs-static",
-  ...(composerBuild
-    ? {
-        cacheHandler: fileURLToPath(new URL("../../composer/next-cache.cjs", import.meta.url)),
-        images: { customCacheHandler: true },
-      }
-    : {}),
   allowedDevOrigins,
   reactStrictMode: true,
 
-  transpilePackages: ["@prisma/eclipse"],
+  transpilePackages: ["@kumo-group/eclipse"],
   experimental: {
-    ...composerNextConfig.experimental,
     globalNotFound: true,
   },
   // No Cache-Control here, deliberately. The SEO audit's TTFB finding invited a
@@ -1639,12 +1625,12 @@ const config = {
       },
       {
         source: "/",
-        headers: [...docsRootMarkdownHeaders, ...composerPublicDocumentHeaders],
+        headers: docsRootMarkdownHeaders,
       },
       {
         source:
           "/:path((?!api(?:/|$)|llms(?:\\.|/|$)|og(?:/|$)|rss\\.xml$|sitemap(?:\\.xml)?$|favicon\\.ico$|.*\\.[^/]+$).+)",
-        headers: [...docsMarkdownHeaders, ...composerPublicDocumentHeaders],
+        headers: docsMarkdownHeaders,
       },
     ];
   },

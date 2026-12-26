@@ -15,8 +15,8 @@
     "components": "@/components",
     "hooks": "@/hooks",
     "lib": "@/lib",
-    "utils": "@prisma-docs/ui/lib/utils",
-    "ui": "@prisma-docs/ui/components"
+    "utils": "@kumo-group/docs-ui/lib/utils",
+    "ui": "@kumo-group/docs-ui/components"
   },
   "menuColor": "default",
   "menuAccent": "subtle",

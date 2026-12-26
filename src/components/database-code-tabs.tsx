@@ -8,7 +8,7 @@ import {
   useMemo,
   type ComponentProps,
 } from "react";
-import { CodeBlockTabs } from "@prisma/eclipse";
+import { CodeBlockTabs } from "@kumo-group/eclipse";
 import { useDatabaseSelection } from "@/components/database-provider";
 import {
   databaseFromTabValue,

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { escapeTabValue } from "@prisma/eclipse";
+import { escapeTabValue } from "@kumo-group/eclipse";
 import {
   databaseFromTabValue,
   getDatabaseSelection,

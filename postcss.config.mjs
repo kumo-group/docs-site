@@ -1,1 +1,1 @@
-export { default } from "@prisma-docs/ui/postcss.config";
+export { default } from "@kumo-group/eclipse/postcss.config";

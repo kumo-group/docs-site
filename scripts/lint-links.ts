@@ -1,4 +1,4 @@
-import { pageContent } from "@prisma-docs/ui/lib/page-content";
+import { pageContent } from "@kumo-group/docs-ui/lib/page-content";
 import { type FileObject, printErrors, scanURLs, validateFiles } from "next-validate-link";
 import type { InferPageType } from "fumadocs-core/source";
 

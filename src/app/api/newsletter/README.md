@@ -48,7 +48,7 @@ In your Vercel project settings:
 The newsletter form is available through the `FooterNewsletterForm` component:
 
 ```tsx
-import { FooterNewsletterForm } from "@prisma-docs/ui/components/newsletter";
+import { FooterNewsletterForm } from "@kumo-group/docs-ui/components/newsletter";
 
 export default function Page() {
   return <FooterNewsletterForm blog={false} />;

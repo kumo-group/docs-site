@@ -1,4 +1,4 @@
-import { escapeTabValue } from "@prisma/eclipse";
+import { escapeTabValue } from "@kumo-group/eclipse";
 
 export const DATABASE_STORAGE_KEY = "prisma-docs-database";
 

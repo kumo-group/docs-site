@@ -16,7 +16,7 @@ import {
 import { ArrowRight, Check, Copy, Sparkles, X } from "lucide-react";
 import posthog from "posthog-js";
 import { useCopyButton } from "fumadocs-ui/utils/use-copy-button";
-import { cn } from "@prisma-docs/ui/lib/cn";
+import { cn } from "@kumo-group/docs-ui/lib/cn";
 import { withDocsBasePath } from "@/lib/urls";
 import { LearnMore } from "@/components/brand/learn-more";
 import { GlassPrism } from "@/components/brand/glass-prism";

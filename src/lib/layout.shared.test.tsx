@@ -6,7 +6,7 @@ import type * as PageTree from "fumadocs-core/page-tree";
 import { TreeContextProvider } from "@fumadocs/base-ui/contexts/tree";
 import { authLinks, baseOptions } from "./layout.shared";
 import type { ButtonItemType } from "../components/layout/link-item";
-import { textContent } from "@prisma-docs/ui/lib/html-text";
+import { textContent } from "@kumo-group/docs-ui/lib/html-text";
 
 /**
  * Every anchor the docs shell renders on every page. An anchor whose only child

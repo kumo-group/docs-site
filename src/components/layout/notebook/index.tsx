@@ -9,7 +9,7 @@ import {
   SidebarViewport,
 } from "./sidebar";
 import { OwnedTreeProvider } from "../owned-tree-provider";
-import { cn } from "@prisma-docs/ui/lib/cn";
+import { cn } from "@kumo-group/docs-ui/lib/cn";
 import { buttonVariants } from "../../ui/button";
 import { Languages, Sidebar as SidebarIcon, X } from "lucide-react";
 import { LanguageToggle } from "../language-toggle";

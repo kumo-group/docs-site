@@ -3,7 +3,7 @@ import type { ComponentProps } from "react";
 import { useTranslations } from "@fuma-translate/react";
 import { useI18n } from "@fumadocs/base-ui/contexts/i18n";
 import { Popover, PopoverContent, PopoverTrigger } from "../ui/popover";
-import { cn } from "@prisma-docs/ui/lib/cn";
+import { cn } from "@kumo-group/docs-ui/lib/cn";
 import { buttonVariants } from "../ui/button";
 
 export type LanguageSelectProps = ComponentProps<"button">;

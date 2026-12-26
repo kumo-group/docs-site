@@ -11,7 +11,7 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuGroup,
-} from "@prisma/eclipse";
+} from "@kumo-group/eclipse";
 
 export function CheckboxDropdownExample() {
   const [showStatusBar, setShowStatusBar] = useState(true);
