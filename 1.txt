@@ -34,3 +34,11 @@ REMOVED src/instrumentation-client.ts
 REMOVED src/instrumentation.ts
 Running pnpm install --lockfile-only
 Sentry removal completed
+UPDATED src/app/global.css
+UPDATED src/lib/source.ts
+UPDATED src/mdx-components.tsx
+UPDATED src/lib/llm-markdown.ts
+UPDATED src/app/global-error.tsx
+REMOVED src/components/api-page.client.tsx
+REMOVED src/components/api-page.tsx
+Legacy OpenAPI and Sentry cleanup completed

@@ -1,6 +1,5 @@
 import defaultMdxComponents from "fumadocs-ui/mdx";
 import { Youtube } from "@kumo-group/docs-ui/components/youtube";
-import { APIPage } from "@/components/api-page";
 import { CodeBlock } from "@/components/code-block";
 import { ConceptAnimation } from "@/components/concept-animation";
 import { DatabaseCodeTabs } from "@/components/database-code-tabs";
@@ -150,7 +149,6 @@ export function getMDXComponents(components?: MDXComponents): MDXComponents {
     CodeBlockTab,
     Accordion,
     Accordions,
-    APIPage,
     AgentPrompt,
     // Same custom bucket the sidebar's Storage entry uses (lucide has none).
     Bucket: BucketIcon,

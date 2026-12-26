@@ -1,13 +1,6 @@
 "use client";
-import { useEffect } from "react";
-import * as Sentry from "@sentry/nextjs";
-import { DocsLayout } from "@/components/layout/notebook";
 
-export default function GlobalError({ error }: { error: Error & { digest?: string } }) {
-  useEffect(() => {
-    Sentry.captureException(error);
-  }, [error]);
-
+export default function GlobalError(_props: { error: Error & { digest?: string } }) {
   return (
     <html>
       <head>

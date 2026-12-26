@@ -3,7 +3,6 @@
 @import "@kumo-group/eclipse/styles/globals.css";
 @import "fumadocs-ui/css/shadcn.css";
 @import "fumadocs-ui/css/preset.css";
-@import "fumadocs-openapi/css/preset.css";
 @import "@kumo-group/docs-ui/styles";
 @source "../../node_modules/streamdown/dist/*.js";
 
@@ -65,10 +64,6 @@ body {
    variables, so overriding the base set carries the whole shell: sidebar,
    TOC, breadcrumbs, tabs, buttons, popovers.
 
-   `fumadocs-openapi/css/preset.css` is imported alongside them here, but it
-   defines no colour of its own — it is utility classes resolving against the
-   same `--color-fd-*` aliases — so the remap below carries the API reference
-   surfaces too, and there is nothing extra to override for it.
 
    Placement and shape matter. These blocks sit after the @imports so they win
    on source order at equal specificity, and `:root` and `.dark` are BOTH
