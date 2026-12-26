@@ -1,12 +1,15 @@
-cyclone@caucy docs-site % >....                                                                                                                                       
-node_modules/.pnpm/shiki@4.8.2/node_modules/shiki/dist/langs/glimmer-js.d.mts
-1:import { LanguageRegistration } from '@shikijs/core';declare const reg: LanguageRegistration[];export default reg
-
-node_modules/.pnpm/shiki@4.8.2/node_modules/shiki/dist/langs/mikrotik.d.mts
-1:import { LanguageRegistration } from '@shikijs/core';declare const reg: LanguageRegistration[];export default reg
-
-node_modules/.pnpm/shiki@4.8.2/node_modules/shiki/dist/langs/macaulay2.d.mts
-1:import { LanguageRegistration } from '@shikijs/core';declare const reg: LanguageRegistration[];export default reg
-cyclone@caucy docs-site %
-zsh: parse error near `|'
-cyclone@caucy docs-site % 
+getting-started.tsx: removed 4 event calls
+page-actions.tsx: removed 4 event calls and tracking callback
+UPDATED src/instrumentation-client.ts
+UPDATED src/components/getting-started.tsx
+UPDATED src/components/page-actions.tsx
+UPDATED src/components/search.tsx
+UPDATED src/components/ask-ai-button.tsx
+UPDATED src/components/toc/tracked-wrapper.tsx
+UPDATED src/components/provider.tsx
+UPDATED src/app/not-found.tsx
+DELETED src/components/not-found-tracker.tsx
+DELETED src/components/tracking-provider.tsx
+DELETED src/components/utm-persistence.tsx
+Source migration completed.
+Next: run pnpm remove posthog-js

@@ -398,7 +398,8 @@ var docs = defineDocs({
 var prismaOutputLanguage = {
   name: "prisma-output",
   scopeName: "source.prisma-output",
-  patterns: []
+  patterns: [],
+  repository: {}
 };
 var source_config_default = defineConfig({
   // Dates come from cache/last-modified.json, written before the build from

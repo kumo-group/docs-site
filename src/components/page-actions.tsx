@@ -1,6 +1,5 @@
 "use client";
 import { Fragment, useMemo, useState, type ReactNode } from "react";
-import posthog from "posthog-js";
 import { useCopyButton } from "fumadocs-ui/utils/use-copy-button";
 import { ArrowUpRight, Check, ChevronDown, Copy, FileText, Heart, Zap } from "lucide-react";
 import { cn } from "@kumo-group/docs-ui/lib/cn";
@@ -59,7 +58,6 @@ const icons = {
 export function CopyPromptButton({ fullPrompt }: { fullPrompt: string }) {
   const [checked, onClick] = useCopyButton(async () => {
     await navigator.clipboard.writeText(fullPrompt);
-    posthog.capture("docs:copy_prompt", { page_path: window.location.pathname });
   });
 
   return (
@@ -96,7 +94,6 @@ function useCopyMarkdown(markdownUrl: string) {
         ]);
       }
       setFailed(false);
-      posthog.capture("docs:copy_markdown", { page_path: window.location.pathname });
     } catch (error) {
       console.warn("Copy as Markdown failed", error);
       setFailed(true);
@@ -195,7 +192,6 @@ function useDestinations(absoluteMarkdownUrl: string) {
 }
 
 function track(tool: string) {
-  posthog.capture("docs:open_external_tool", { page_path: window.location.pathname, tool });
 }
 
 export function PageActions({
@@ -308,9 +304,8 @@ const listRow =
 /**
  * The same actions as a quiet vertical list, for the top of the "On this
  * page" column: three rows in the TOC's own muted style, so the column reads
- * as one list. Only the hand-offs people use (PostHog, 30 days: Copy as
- * Markdown 683 people, ChatGPT 218, Claude 92, Cursor and Perplexity 1 each)
- * get a row; the rest sit under "More". Pages with an agent prompt get a
+ * as one list.  * The most useful hand-offs get a row; the rest sit under "More".
+ * Pages with an agent prompt get a
  * "Copy prompt" row first.
  */
 export function PageActionsList({
@@ -330,7 +325,6 @@ export function PageActionsList({
   const [promptChecked, onCopyPrompt] = useCopyButton(async () => {
     if (!fullPrompt) return;
     await navigator.clipboard.writeText(fullPrompt);
-    posthog.capture("docs:copy_prompt", { page_path: window.location.pathname });
   });
 
   const all = groups.flatMap((group) => group.items);
@@ -360,15 +354,12 @@ export function PageActionsList({
           target="_blank"
           rel="noreferrer noopener"
           title={item.description}
-          onClick={() => track(item.tool)}
           className={listRow}
         >
           {item.icon}
           {item.title}
         </a>
       ))}
-      {/* Every other hand-off, one click away, so their use still shows up in
-          PostHog (each item is tracked) and can earn a row later. */}
       <DropdownMenu>
         <DropdownMenuTrigger
           className={cn(listRow, "data-[state=open]:text-fd-foreground")}

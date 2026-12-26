@@ -14,7 +14,6 @@ import {
   useState,
 } from "react";
 import { ArrowRight, Check, Copy, Sparkles, X } from "lucide-react";
-import posthog from "posthog-js";
 import { useCopyButton } from "fumadocs-ui/utils/use-copy-button";
 import { cn } from "@kumo-group/docs-ui/lib/cn";
 import { withDocsBasePath } from "@/lib/urls";
@@ -181,7 +180,6 @@ export function AgentPrompt({
   const [open, setOpen] = useState(false);
   const [checked, onCopy] = useCopyButton(async () => {
     await navigator.clipboard.writeText(copyText(bodyRef.current));
-    posthog.capture("docs:copy_prompt", { page_path: window.location.pathname });
   });
 
   return (
@@ -762,7 +760,6 @@ export function DeployCallout({
 }) {
   const [checked, onCopy] = useCopyButton(async () => {
     await navigator.clipboard.writeText(command);
-    posthog.capture("docs:copy_command", { page_path: window.location.pathname, command });
   });
 
   return (
@@ -884,7 +881,6 @@ export function CommandRow({
 }) {
   const [checked, onCopy] = useCopyButton(async () => {
     await navigator.clipboard.writeText(command);
-    posthog.capture("docs:copy_command", { page_path: window.location.pathname, command });
   });
 
   return (
@@ -1059,7 +1055,6 @@ export function SetupPath({ label, guideHref, guideTitle = "Guide", children }: 
   const [checked, onCopy] = useCopyButton(async () => {
     const prompt = ref.current?.querySelector<HTMLElement>("[data-setup-prompt]") ?? null;
     await navigator.clipboard.writeText(copyText(prompt));
-    posthog.capture("docs:copy_prompt", { page_path: window.location.pathname });
   });
 
   return (

@@ -1,7 +1,6 @@
 "use client";
 
 import { SparklesIcon } from "lucide-react";
-import posthog from "posthog-js";
 import { useEffect, useState, type ComponentProps } from "react";
 import { cn } from "@kumo-group/docs-ui/lib/cn";
 import { useAIChatContext } from "@/hooks/use-ai-chat";
@@ -36,10 +35,7 @@ export function AskAIButton({ className, ...props }: ComponentProps<"button">) {
       onPointerEnter={preloadAIChat}
       onFocus={preloadAIChat}
       onTouchStart={preloadAIChat}
-      onClick={() => {
-        if (!isOpen) posthog.capture("docs:ask_ai_button");
-        setIsOpen(!isOpen);
-      }}
+      onClick={() => setIsOpen(!isOpen)}
     >
       <SparklesIcon className="size-3.5" aria-hidden="true" />
     </button>

@@ -97,6 +97,7 @@ const prismaOutputLanguage: LanguageRegistration = {
   name: "prisma-output",
   scopeName: "source.prisma-output",
   patterns: [],
+  repository: {},
 };
 
 export default defineConfig({
