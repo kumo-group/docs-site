@@ -51,7 +51,7 @@ function isGettingStartedVersionNode(node: TreeNode, version: Version) {
   const name = String(node.name ?? "").toLowerCase();
 
   if (version === "v7") {
-    return name === "v7" || name === "prisma 7" || node.url === "/v7" || node.index?.url === "/v7";
+    return name === "v7" || node.url === "/v7" || node.index?.url === "/v7";
   }
 
   return false;

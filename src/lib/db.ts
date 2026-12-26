@@ -20,7 +20,7 @@ class ChatDatabase extends Dexie {
   messages!: EntityTable<StoredMessage, "id">;
 
   constructor() {
-    super("prisma-docs-chat");
+    super("kumo-docs-chat");
     this.version(2).stores({
       messages: "id, timestamp, sequence",
     });

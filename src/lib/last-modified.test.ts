@@ -105,7 +105,7 @@ test("resolveRemote uses Vercel's, then GitHub Actions', then an https origin", 
   );
   assert.equal(
     resolveRemote({}, "https://github.com/example-org/docs-site\n"),
-    "https://github.com/prisma/web",
+    "https://github.com/example-org/docs-site",
   );
   // A build must not wait for SSH credentials, and other providers are not mapped.
   assert.equal(resolveRemote({}, "git@github.com:example-org/docs-site.git"), undefined);
@@ -120,7 +120,7 @@ test("resolveRemote uses Vercel's, then GitHub Actions', then an https origin", 
   assert.equal(
     resolveRemote({
       VERCEL_GIT_PROVIDER: "github",
-      VERCEL_GIT_REPO_OWNER: "prisma/../x",
+      VERCEL_GIT_REPO_OWNER: "example-org/../x",
       VERCEL_GIT_REPO_SLUG: "docs-site",
     }),
     undefined,

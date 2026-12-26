@@ -9,53 +9,53 @@ const render = (node: Parameters<typeof stripTocLinks>[0]) =>
   renderToStaticMarkup(createElement("span", null, stripTocLinks(node)));
 
 test("passes a plain string title through", () => {
-  assert.equal(render("Error reference"), "<span>Error reference</span>");
+  assert.equal(render("Route parameters"), "<span>Route parameters</span>");
 });
 
 test("unwraps a link element to its children", () => {
   const title = createElement(
     "a",
-    { href: "/orm/v7/reference/error-reference" },
-    "Kumo ORM error reference",
+    { href: "/turalyon/routing/parameters" },
+    "Turalyon route parameters",
   );
 
   // No anchor and no href survive: the href is what 404'd on dev.kumose.cc
   // (no /docs basePath) and the <a> is what nested inside the TOC's own link.
-  assert.equal(render(title), "<span>Kumo ORM error reference</span>");
+  assert.equal(render(title), "<span>Turalyon route parameters</span>");
 });
 
 test("keeps inline code and other elements intact", () => {
-  const title = [createElement("code", { key: "c" }, "prisma migrate dev"), " options"];
+  const title = [createElement("code", { key: "c" }, "go get turalyon"), " options"];
 
-  assert.equal(render(title), "<span><code>prisma migrate dev</code> options</span>");
+  assert.equal(render(title), "<span><code>go get turalyon</code> options</span>");
 });
 
 test("unwraps a link inside a mixed array, preserving order and siblings", () => {
   const title = [
-    "platform (",
+    "modules (",
     createElement(
       "a",
-      { key: "a", href: "/console/more/feature-maturity#early-access" },
-      "Early Access",
+      { key: "a", href: "/melon/modules/structure" },
+      "Module structure",
     ),
     ")",
   ];
 
-  assert.equal(render(title), "<span>platform (Early Access)</span>");
+  assert.equal(render(title), "<span>modules (Module structure)</span>");
 });
 
 test("unwraps a nested link while keeping the elements around and inside it", () => {
   const title = createElement(
     "span",
     { className: "x" },
-    createElement("code", null, "prisma"),
+    createElement("code", null, "turalyon"),
     " ",
     createElement("a", { href: "/x" }, createElement("strong", null, "dev")),
   );
 
   assert.equal(
     render(title),
-    '<span><span class="x"><code>prisma</code> <strong>dev</strong></span></span>',
+    '<span><span class="x"><code>turalyon</code> <strong>dev</strong></span></span>',
   );
 });
 
@@ -67,7 +67,7 @@ test("renders nothing for nullish, boolean and childless input", () => {
 });
 
 test("keeps numeric title segments", () => {
-  assert.equal(render(["Kumo ", 7, " CLI"]), "<span>Kumo 7 CLI</span>");
+  assert.equal(render(["Turalyon ", 2, " CLI"]), "<span>Turalyon 2 CLI</span>");
 });
 
 test("passes a React Flight lazy node through so React can resolve it", () => {

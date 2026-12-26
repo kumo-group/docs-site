@@ -431,91 +431,6 @@ const middlewareLifecycle: FlowScene = {
   ],
 };
 
-// One extension package, registered on two planes, converging on the database.
-const extensionPlanes: FlowScene = {
-  label: "One extension package, two registrations, one database",
-  width: 680,
-  height: 250,
-  nodes: [
-    {
-      id: "pkg",
-      label: "pgvector",
-      sub: "one npm package",
-      variant: "neutral",
-      x: 16,
-      y: 93,
-      w: 170,
-      h: 64,
-    },
-    {
-      id: "cfg",
-      label: "prisma.config.ts",
-      sub: "migrations",
-      variant: "source",
-      x: 260,
-      y: 24,
-      w: 200,
-      h: 64,
-    },
-    {
-      id: "rt",
-      label: "db.ts",
-      sub: "queries",
-      variant: "scope",
-      x: 260,
-      y: 162,
-      w: 200,
-      h: 64,
-    },
-    {
-      id: "pg",
-      label: "PostgreSQL",
-      variant: "project",
-      x: 524,
-      y: 93,
-      w: 140,
-      h: 64,
-    },
-  ],
-  edges: [
-    { id: "p-cfg", from: "pkg", fromSide: "r", to: "cfg", toSide: "l" },
-    { id: "p-rt", from: "pkg", fromSide: "r", to: "rt", toSide: "l" },
-    { id: "cfg-pg", from: "cfg", fromSide: "r", to: "pg", toSide: "l", label: "db init" },
-    { id: "rt-pg", from: "rt", fromSide: "r", to: "pg", toSide: "l", label: "queries" },
-  ],
-  steps: [
-    {
-      title: "1. Install",
-      caption: "One package brings the column types and the query operations.",
-      nodes: ["pkg"],
-      edges: [],
-      emphasize: ["pkg"],
-    },
-    {
-      title: "2. Config side",
-      caption:
-        "Registered in the config, the package adds its column types. Your contract uses them, and declares the PostgreSQL extension they need.",
-      nodes: ["pkg", "cfg"],
-      edges: ["p-cfg"],
-      emphasize: ["cfg"],
-    },
-    {
-      title: "3. Client side",
-      caption: "Registered in db.ts, it adds the query operations your code calls.",
-      nodes: ["pkg", "cfg", "rt"],
-      edges: ["p-cfg", "p-rt"],
-      emphasize: ["rt"],
-    },
-    {
-      title: "4. The database",
-      caption: "db init creates the PostgreSQL extension your contract declares; your queries then use it.",
-      nodes: ["pkg", "cfg", "rt", "pg"],
-      edges: ["p-cfg", "p-rt", "cfg-pg", "rt-pg"],
-      emphasize: ["pg"],
-    },
-  ],
-};
-
 const RELATION_LEGEND: { origin: RowOrigin; label: string }[] = [
   { origin: "production", label: "primary key" },
   { origin: "override", label: "foreign key" },
@@ -1195,7 +1110,6 @@ export const FLOW_SCENES = {
   "relation-many-to-many": relationManyToMany,
   "middleware-pipeline": middlewarePipeline,
   "middleware-lifecycle": middlewareLifecycle,
-  "extension-planes": extensionPlanes,
   "migration-loop": migrationLoop,
   "migration-graph": migrationGraph,
   "migration-rollback": migrationRollback,

@@ -48,11 +48,6 @@ export function withMarkdownPath(pageUrl: string, extension: "md" | "mdx" = "mdx
   return `${docsPath}.${extension}`;
 }
 
-/**
- * Strips the /docs prefix for segment-based comparison.
- * All docs paths share this prefix, so we compare the segments to avoid
- * /docs/orm incorrectly matching /docs/prisma-orm.
- */
 function withoutDocsPrefix(path: string): string {
   if (path === DOCS_PREFIX || path === `${DOCS_PREFIX}/`) return "";
   if (path.startsWith(`${DOCS_PREFIX}/`)) return path.slice(DOCS_PREFIX.length);
@@ -75,7 +70,6 @@ export function isActive(href: string, pathname: string, nested = true): boolean
   return (
     nested &&
     pathSegment.startsWith(`${hrefSegment}/`) &&
-    // Ensure segment boundary: "orm" must not match "prisma-orm"
     (pathSegment.length === hrefSegment.length || pathSegment[hrefSegment.length] === "/")
   );
 }

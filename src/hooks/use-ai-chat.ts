@@ -17,7 +17,7 @@ export const takeChatPromptAtom = atom(null, (get, set) => {
 });
 
 // Atom for sidebar open/closed state (persisted to localStorage)
-export const chatOpenAtom = atomWithStorage<boolean>("prisma-docs:chat-open", false);
+export const chatOpenAtom = atomWithStorage<boolean>("kumo-docs:chat-open", false);
 
 export const useAIChatContext = () => {
   const [prompt, setPrompt] = useAtom(chatPromptAtom);

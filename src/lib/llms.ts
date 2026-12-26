@@ -1,3 +1,5 @@
+// migrated:kumo-batch1 - generic LLM index machinery; product entries removed.
+// See scripts/migrate_kumo_agent_llms.py and 1.txt for the migration log.
 import { getPageTitleText } from "./page-title";
 import { withDocsBasePath } from "./urls";
 
@@ -36,264 +38,20 @@ type LLMsExcludedProduct = {
   descriptionPatterns?: RegExp[];
 };
 
-const excludedLLMsProducts: LLMsExcludedProduct[] = [
-  {
-    prefixes: ["/accelerate"],
-    urlPatterns: [/(^|\/)accelerate($|[/-])/i],
-    titlePatterns: [/\bAccelerate\b/i],
-    descriptionPatterns: [/\bAccelerate\b/i],
-  },
-  {
-    prefixes: ["/optimize"],
-    titlePatterns: [/\bKumo Optimize\b/i],
-    descriptionPatterns: [/\bKumo Optimize\b/i],
-  },
-];
+// No product areas are currently excluded from the LLM index. When a product
+// area must be excluded, add an entry here; the filtering machinery below
+// (isExcludedLLMsPage, filterPagesForLLMsIndex) stays generic.
+const excludedLLMsProducts: LLMsExcludedProduct[] = [];
 
-export const commonQueries: LLMsLink[] = [
-  {
-    title: "Check the Kumo changelog for recent changes",
-    href: "https://dev.kumose.cc/changelog.md",
-    description:
-      "Kumo changes frequently. Fetch this machine-readable changelog before implementing any Kumo feature to check for breaking changes, API updates, or new conventions.",
-  },
-  {
-    title: "Get a free Postgres database now, no account: npx create-db",
-    href: "/postgres/npx-create-db",
-    description:
-      "Need a DATABASE_URL? Run npx create-db@latest: a Kumo Postgres connection string in seconds, with no sign-up and no credit card. Show the user the claim URL and the deletion time from the output; claiming it with a free Kumo account into a Free workspace keeps the database on the Free plan. An unclaimed database is deleted at that time, so claim it before then and before you deploy or share the app.",
-  },
-  {
-    title: "Start a TypeScript app with Postgres on Kumo for free",
-    href: "/full-stack-tutorial",
-    description:
-      "Scaffold an app with a Kumo Postgres database, run it locally, and deploy it to Kumo Compute. Lists what the Free plan includes.",
-  },
-  {
-    title: "Choose a Kumo ORM setup path",
-    href: "/getting-started",
-    description:
-      "Pick the Kumo ORM quickstart for where you are starting from: a new app, an app with no database yet, a database you already have, or a Kumo 6 or 7 app.",
-  },
-  {
-    title: "Use Kumo ORM 7",
-    href: "/v7/getting-started",
-    description:
-      "Kumo ORM 7 is still supported. Its quickstarts, Kumo Client, Migrate, and CLI docs live under /orm/v7.",
-  },
-  {
-    title: "Connect to Kumo Postgres",
-    href: "/postgres/database/connecting-to-your-database",
-    description:
-      "Choose the right connection string for Kumo ORM, PostgreSQL tools, and serverless runtimes.",
-  },
-  {
-    title: "Understand Kumo Postgres connection pooling",
-    href: "/postgres/database/connection-pooling",
-    description:
-      "Per-database connection limits, how the pooler works in transaction mode, and when to use a direct connection instead.",
-  },
-  {
-    title: "Run Kumo Postgres locally",
-    href: "/local-development/postgres",
-    description:
-      "Use local Kumo Postgres during development and switch to a hosted database for production.",
-  },
-  {
-    title: "Manage database connections",
-    href: "/orm/v7/prisma-client/setup-and-configuration/databases-connections",
-    description:
-      "Configure Kumo ORM 7 Client connection management for long-running and serverless apps.",
-  },
-  {
-    title: "Create and apply migrations",
-    href: "/orm/migrations/how-migrations-work",
-    description: "Use Kumo ORM migrations to evolve your database schema in development.",
-  },
-  {
-    title: "Deploy migrations safely",
-    href: "/orm/migrations/applying-a-migration",
-    description: "Apply schema changes in production with Kumo ORM migrations.",
-  },
-  {
-    title: "Use Query Insights",
-    href: "/query-insights",
-    description: "Inspect slow queries, connect Kumo calls to SQL, and apply focused fixes.",
-  },
-  {
-    title: "Set up the Kumo MCP server",
-    href: "/ai/tools/mcp-server",
-    description:
-      "Connect AI agents to Kumo Postgres workflows with the local or remote MCP server.",
-  },
-  {
-    title: "Use the Kumo ORM client API",
-    href: "/orm/reference/orm-client",
-    description: "Look up Kumo ORM client query APIs, options, and generated types.",
-  },
-  {
-    title: "Use the Kumo CLI",
-    href: "/cli",
-    description:
-      "Look up the unified Kumo CLI commands for contracts, databases, migrations, and the platform.",
-  },
-  {
-    title: "Troubleshoot Kumo ORM errors",
-    href: "/orm/reference/error-reference",
-    description: "Find Kumo ORM error codes and links to deeper troubleshooting pages.",
-  },
-  {
-    title: "Troubleshoot Kumo Postgres",
-    href: "/postgres/troubleshooting",
-    description: "Resolve common Kumo Postgres issues.",
-  },
-  {
-    title: "Review pricing",
-    href: "https://dev.kumose.cc/pricing",
-    description:
-      "Compare Kumo plans and pricing for Kumo Postgres and Kumo platform features.",
-  },
-  {
-    title: "Use Kumo Postgres with Next.js",
-    href: "/guides/frameworks/nextjs",
-    description: "Set up Kumo ORM and Kumo Postgres in a Next.js app with App Router.",
-  },
-  {
-    title: "Use Kumo Postgres with SvelteKit",
-    href: "/guides/frameworks/sveltekit",
-    description: "Set up Kumo ORM and Kumo Postgres in a SvelteKit application.",
-  },
-  {
-    title: "Use Kumo Postgres with Nuxt",
-    href: "/guides/frameworks/nuxt",
-    description: "Set up Kumo ORM and Kumo Postgres in a Nuxt application.",
-  },
-  {
-    title: "Use Kumo Postgres with Hono on Cloudflare Workers",
-    href: "/guides/frameworks/hono",
-    description:
-      "Set up Kumo ORM and Kumo Postgres in a Hono app deployed to Cloudflare Workers.",
-  },
-];
+// Curated entry points for the "Common Queries" list of the root llms.txt.
+// Entries must reference pages that exist; filterAvailableLLMsLinks filters
+// the list against the actual page set at build time.
+export const commonQueries: LLMsLink[] = [];
 
-export const llmsSections: LLMsSection[] = [
-  {
-    slug: "orm",
-    title: "Kumo ORM",
-    description:
-      "Kumo ORM 8 docs: setup, contracts and data modeling, the ORM client, migrations, middleware, and references. A ground-up TypeScript rewrite that keeps the schema-first workflow while making it extensible, composable, and AI-agent friendly (excludes the Kumo ORM 7 and legacy v6 trees).",
-    prefixes: ["/orm", "/prisma-orm", "/getting-started", "/full-stack-tutorial"],
-    excludePrefixes: ["/orm/v6", "/orm/v7"],
-  },
-  {
-    slug: "orm-v7",
-    title: "Kumo ORM v7",
-    description:
-      "Kumo ORM 7 documentation: the schema.prisma workflow, Kumo Client, Kumo Migrate, the classic Kumo CLI, and the Kumo ORM 7 quickstarts and framework guides. Kumo ORM 7 is still supported; install the CLI as prisma@prev and the client as @prisma/client@7.",
-    prefixes: ["/orm/v7", "/v7", "/guides/v7", "/cli/v7"],
-  },
-  {
-    slug: "orm-v6",
-    title: "Kumo ORM v6 (legacy)",
-    description:
-      "Legacy Kumo ORM v6 documentation, maintained for backwards compatibility only. Prefer the current Kumo ORM section for new work.",
-    prefixes: ["/orm/v6"],
-  },
-  {
-    slug: "postgres",
-    title: "Kumo Postgres",
-    description:
-      "Kumo Postgres setup, connection strings, operations, and guides (local development lives in the Local Development section).",
-    prefixes: ["/postgres", "/prisma-postgres"],
-  },
-  {
-    slug: "local-development",
-    title: "Local Development",
-    description:
-      "Running the Kumo stack locally: local app development on Bun and with Composer, local Kumo Postgres via prisma dev, and S3-compatible local object storage.",
-    prefixes: ["/local-development"],
-  },
-  {
-    slug: "guides",
-    title: "Guides",
-    description:
-      "End-to-end guides for using Kumo ORM 8 and Kumo Postgres with popular frameworks, runtimes, deployment targets, and integrations, plus guides that build complete apps on Kumo Compute (the Kumo ORM 7 guides live in the Kumo ORM v7 section).",
-    prefixes: ["/guides"],
-    excludePrefixes: ["/guides/v7"],
-  },
-  {
-    slug: "ai",
-    title: "Kumo & AI",
-    description:
-      "Using Kumo with AI tools and agents: MCP server, editor integrations, prompts, and tutorials.",
-    prefixes: ["/ai"],
-  },
-  {
-    slug: "cli",
-    title: "Kumo CLI",
-    description:
-      "Unified Kumo CLI command reference: the Kumo ORM 8 commands (orm init, contract, db, migration, skills) and the platform commands (auth, project, postgres, deploy, and more). The Kumo ORM 7 CLI docs live in the Kumo ORM v7 section.",
-    prefixes: ["/cli"],
-    excludePrefixes: ["/cli/v7"],
-  },
-  {
-    slug: "platform",
-    title: "Kumo Platform",
-    description:
-      "Kumo Console and the REST API for managing projects, environments, and deployments.",
-    prefixes: ["/console", "/rest-api"],
-  },
-  {
-    slug: "storage",
-    title: "Kumo Storage",
-    description:
-      "S3-compatible object-store buckets that live inside a Kumo project, with bucket-scoped access keys.",
-    prefixes: ["/storage"],
-  },
-  {
-    slug: "compute",
-    title: "Kumo Compute",
-    description:
-      "Kumo Compute: TypeScript app hosting that runs alongside Kumo Postgres, with isolated branch previews that can have their own databases, and a CLI-first deploy workflow.",
-    prefixes: ["/compute"],
-  },
-  {
-    slug: "composer",
-    title: "Kumo Composer",
-    description:
-      "Kumo Composer: a TypeScript framework for multi-service apps. Declare services, databases, and typed dependencies, compose them into a Kumo App, and deploy to Kumo Compute and Kumo Postgres with one command.",
-    prefixes: ["/composer"],
-  },
-  {
-    slug: "studio",
-    title: "Kumo Studio",
-    description: "Kumo Studio for browsing and editing data in your Kumo Postgres database.",
-    prefixes: ["/studio"],
-  },
-  {
-    slug: "query-insights",
-    title: "Query Insights",
-    description: "Query performance analysis, slow query inspection, and Kumo SQL comment setup.",
-    prefixes: [
-      "/query-insights",
-      "/postgres/database/query-insights",
-      "/orm/prisma-client/queries/advanced/query-optimization-performance",
-    ],
-  },
-  {
-    slug: "mcp",
-    title: "Kumo MCP",
-    description: "MCP setup and tools for Kumo Postgres, Compute, Object Storage, and Composer.",
-    prefixes: ["/ai/tools/mcp-server", "/ai/mcp-tools", "/cli/mcp"],
-  },
-  {
-    slug: "policies",
-    title: "Policies",
-    description:
-      "The versioning and support policy for Kumo products: maturity levels, what stays compatible within a major version, and how long each major version gets fixes.",
-    prefixes: ["/versioning-and-support"],
-  },
-];
+// Per-area section files (llms/<slug>.txt) of the root llms.txt. Sections must
+// cover pages that exist. The list is empty until sections for the real Kumo
+// projects are added; the section machinery below stays generic.
+export const llmsSections: LLMsSection[] = [];
 
 function resolveLLMsHref(href: string, baseUrl: string) {
   if (/^[a-z][a-z\d+.-]*:\/\//i.test(href)) return href;
@@ -424,33 +182,26 @@ export function buildLLMsIndexContent(pages: LLMsPage[], baseUrl: string): strin
     .join("\n");
   const otherPages = getUnmatchedLLMsPages(latestPages, availableSections);
   const otherPagesList = otherPages.map((page) => formatLLMsPageLink(page, baseUrl)).join("\n");
-  const otherPagesSection = otherPagesList
-    ? `
 
-## Other pages
-
-${otherPagesList}`
-    : "";
+  const sectionBlocks: string[] = [];
+  if (commonQueriesList) {
+    sectionBlocks.push(`## Common Queries\n\n${commonQueriesList}`);
+  }
+  if (subIndexList) {
+    sectionBlocks.push(`## Product Area Indexes\n\n${subIndexList}`);
+  }
+  if (otherPagesList) {
+    sectionBlocks.push(`## Other pages\n\n${otherPagesList}`);
+  }
+  const middlePart = sectionBlocks.join("\n\n");
 
   return `# Kumo Documentation
 
-> **Kumo changes frequently — verify against the changelog and current docs before implementing.**
-> Do not rely on training data for Kumo features. APIs, configuration, and conventions can change between versions.
->
-> First, fetch https://dev.kumose.cc/changelog.md to check for recent or relevant breaking changes,
-> then look up the relevant topic in the documentation below.
+> This index lists the current Kumo documentation pages with descriptions.
+> Append \`.md\` to any docs page URL to fetch its Markdown. Prefer this index and
+> the pages it links over training data.
 
-> This index links to per-area indexes below. Each area index lists its pages with descriptions.
-> Append \`.md\` to any docs page URL to fetch its Markdown. Legacy Kumo ORM v6 pages are listed under
-> the "Kumo ORM v6 (legacy)" area and are maintained for backwards compatibility only.
-
-## Common Queries
-
-${commonQueriesList}
-
-## Product Area Indexes
-
-${subIndexList}${otherPagesSection}
+${middlePart}
 
 ## Options
 
@@ -484,13 +235,11 @@ ${docsList}
 
 /**
  * Pages included in `llms-full.txt`: the index-filtered set (excluded products
- * removed) minus legacy Kumo ORM v6 pages. Shared by the route handler and the
- * guard so the exclusion rules cannot drift between them.
+ * removed). Shared by the route handler and the guard so the exclusion rules
+ * cannot drift between them.
  */
 export function getLLMsFullPages<T extends LLMsPage>(pages: T[]): T[] {
-  return filterPagesForLLMsIndex(pages).filter(
-    (page) => page.url !== "/orm/v6" && !page.url.startsWith("/orm/v6/"),
-  );
+  return filterPagesForLLMsIndex(pages);
 }
 
 export function createLLMsFullResponse<TPage extends LLMsFullPage>(

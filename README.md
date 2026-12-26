@@ -110,7 +110,6 @@ Sidebar structure and folder metadata are defined by `meta.json` files alongside
 | `pnpm lint:external-links` | Check external links |
 | `pnpm lint:images` | Check documentation images |
 | `pnpm lint:code` | Check code blocks |
-| `pnpm lint:versions` | Check versioned documentation |
 | `pnpm lint:spellcheck` | Spell-check MDX and JSON content |
 | `pnpm audit:redirects` | Audit redirect configuration |
 | `pnpm redirects:md:check` | Check Markdown redirect synchronization |

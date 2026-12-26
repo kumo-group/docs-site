@@ -284,49 +284,6 @@ var BADGE_TYPES = [
   "preview"
 ];
 
-// src/lib/npm-to-vlt.ts
-var SCRIPT_SHORTHANDS = /^npm (start|test|stop|restart)(?=\s|$)/;
-function convertSegment(segment) {
-  return segment.replace(/^npx((?: -\S*(?: (?<=(?:-p|--package) )\S+)?)*) /, (_, options) => {
-    const yes = / (?:-y|--yes)(?=\s|$)/.test(options) ? " --yes" : "";
-    const pkg = options.match(/ (?:-p|--package)[ =](\S+)/)?.[1];
-    return `vlx${yes}${pkg ? ` --package=${pkg}` : ""} `;
-  }).replace(/^npm (?:install|i|add)(?=\s|$)/, "vlt install").replace(/^npm (?:uninstall|remove|rm|un)(?=\s|$)/, "vlt uninstall").replace(/^npm init(?: -y| --yes)?$/, "vlt init").replace(/^npm (?:init|create) (.+)$/s, (_, args) => {
-    const [own, ...rest] = args.split(/ (?=--(?:\s|$))/);
-    const withoutYes = own.replace(/(^| )(?:-y|--yes)(?= |$)/g, "").trim();
-    const yes = withoutYes === own ? "" : "--yes ";
-    return ["vlt create " + yes + withoutYes, ...rest].join(" ");
-  }).replace(SCRIPT_SHORTHANDS, "vlt run $1").replace(/^npm (run|pkg|ls)(?=\s|$)/, "vlt $1");
-}
-function separateFlags(command) {
-  const head = command.match(/^(?:vlx(?: --yes)?(?: --package=\S+)?|vlt create(?: --yes)?) /)?.[0];
-  if (!head || head.startsWith("vlt") && /\s--(?=\s|$)/.test(command)) return command;
-  const flag = command.slice(head.length).split(/\s[|;>&]/)[0].search(/(?:^|\s)(?:-|\u0001)/);
-  if (flag === -1) return command;
-  const at = head.length + flag + (/\s/.test(command[head.length + flag]) ? 1 : 0);
-  const before = command.slice(0, at).match(/\\\n\s*$/);
-  const insertAt = before ? at - before[0].length : at;
-  return `${command.slice(0, insertAt)}-- ${command.slice(insertAt)}`;
-}
-function hasUnsupportedOptions(segment) {
-  if (!segment.startsWith("npx ")) return false;
-  const rest = segment.slice("npx".length).replace(/^((?: (?:-y|--yes))*) (?:-p|--package)[ =]\S+/, "$1").replace(/^(?: (?:-y|--yes))+(?=\s)/, "").replace(/^ --(?=\s)/, "");
-  return /^\s+(?:-|\u0001)/.test(rest);
-}
-function npmToVlt(code) {
-  const quoted = [];
-  const unquoted = code.replace(
-    /(?<=^|\s)#[^\n]*|"(?:\\.|[^"\\])*"|'[^']*'/g,
-    // A quoted flag keeps a marker of its own, because it still needs a `--`.
-    (text) => `${/^["']-/.test(text) ? "" : "\0"}${quoted.push(text) - 1}\0`
-  );
-  const commands = unquoted.split(/(?<!\\)\n/).map((command) => command.split(" && "));
-  if (commands.flat().some(hasUnsupportedOptions)) return void 0;
-  return commands.map(
-    (segments) => segments.map((segment) => separateFlags(convertSegment(segment))).join(" && ")
-  ).join("\n").replace(/[\u0000\u0001](\d+)\u0000/g, (_, index) => quoted[Number(index)]);
-}
-
 // source.config.ts
 import { rehypeCodeOptions } from "@kumo-group/docs-ui/mdx/rehype-code-options";
 function convertLine(cmd, pm) {
@@ -448,8 +405,7 @@ var source_config_default = defineConfig({
             return converted.replace(/^bun x (prisma(?:@\S+)? init\b)/gm, "bunx --bun $1").replace(/^bun x /gm, "bunx ");
           },
           name: "bun"
-        },
-        { command: npmToVlt, name: "vlt" }
+        }
       ]
     }
   }

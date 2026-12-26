@@ -73,16 +73,12 @@ function escapeRegExp(value: string) {
 /**
  * True when the text already names the version, so we do not append a label
  * that would read as a stutter ("Upgrade to Kumo ORM v7 (Kumo ORM v7)").
- * Three spellings count: the full label, the bare `v7` token, and the product
- * form without the `v` ("What is Kumo 7?", "Kumo ORM 6 overview").
+ * Two spellings count: the full label and the bare `v7` token.
  */
 export function mentionsVersion(text: string, pageVersion: PageVersion): boolean {
   if (text.toLowerCase().includes(pageVersion.label.toLowerCase())) return true;
   const token = escapeRegExp(pageVersion.version);
-  if (new RegExp(`(?<![a-z0-9])${token}(?![a-z0-9])`, "i").test(text)) return true;
-  const number = escapeRegExp(pageVersion.version.replace(/^v/i, ""));
-  // `Kumo 6.16` still names the 6 line; `Kumo 60` does not.
-  return new RegExp(`\\bprisma(?:\\s+(?:orm|cli))?\\s+${number}(?![0-9])`, "i").test(text);
+  return new RegExp(`(?<![a-z0-9])${token}(?![a-z0-9])`, "i").test(text);
 }
 
 /**

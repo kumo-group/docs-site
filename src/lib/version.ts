@@ -151,14 +151,7 @@ function getAvailablePathnameSet(availablePathnames: Iterable<string>) {
 }
 
 function isLatestGettingStartedPathname(pathname: string) {
-  return (
-    pathname === "/" ||
-    pathname === LATEST_GETTING_STARTED_ROOT ||
-    pathname === "/prisma-orm" ||
-    pathname.startsWith("/prisma-orm/") ||
-    pathname === "/prisma-postgres" ||
-    pathname.startsWith("/prisma-postgres/")
-  );
+  return pathname === "/" || pathname === LATEST_GETTING_STARTED_ROOT;
 }
 
 function isV7GettingStartedPathname(pathname: string) {
