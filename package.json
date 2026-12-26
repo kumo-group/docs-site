@@ -4,14 +4,11 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "fetch-openapi": "tsx ./scripts/fetch-openapi.ts",
     "last-modified": "tsx ./scripts/write-last-modified.ts",
-    "generate:rest-api-docs": "pnpm run fetch-openapi && tsx ./scripts/generate-docs.ts && pnpm run generate:postman-collection && fumadocs-mdx",
-    "generate:postman-collection": "tsx ./scripts/generate-postman-collection.ts",
     "generate:error-reference": "node ./scripts/generate-error-reference.mjs && fumadocs-mdx",
     "generate:extensions-catalog": "node ./scripts/generate-extensions-catalog.mjs && fumadocs-mdx",
     "check:extensions-catalog": "node ./scripts/generate-extensions-catalog.mjs --check",
-    "build": "pnpm run fetch-openapi && pnpm run last-modified && next build",
+    "build": "pnpm run last-modified && next build",
     "start": "next start --port 3001",
     "dev": "next dev --port 3001",
     "check": "oxfmt . --write && oxlint . --fix && pnpm run test",
@@ -31,8 +28,7 @@
     "audit:redirects:strict": "node ./scripts/audit-redirects.mjs --strict",
     "redirects:md": "node ./scripts/sync-markdown-redirects.mjs --write",
     "redirects:md:check": "node ./scripts/sync-markdown-redirects.mjs --check",
-    "lint:spellcheck": "cspell \"content/docs/**/*.mdx\" \"content/docs/**/*.json\" --show-context",
-    "build:composer": "pnpm run fetch-openapi && pnpm run last-modified && next build"
+    "lint:spellcheck": "cspell \"content/docs/**/*.mdx\" \"content/docs/**/*.json\" --show-context"
   },
   "dependencies": {
     "@base-ui/react": "^1.8.0",
@@ -52,7 +48,6 @@
     "dexie-react-hooks": "^4.2.0",
     "fumadocs-core": "16.15.8",
     "fumadocs-mdx": "15.4.0",
-    "fumadocs-openapi": "11.4.1",
     "fumadocs-ui": "npm:@fumadocs/base-ui@16.15.8",
     "jotai": "^2.20.3",
     "lucide-react": "^1.41.0",
@@ -82,7 +77,6 @@
     "fast-glob": "^3.3.3",
     "gray-matter": "^4.0.3",
     "next-validate-link": "^1.6.7",
-    "openapi-to-postmanv2": "^6.3.3",
     "postcss": "^8.5.28",
     "rimraf": "^6.1.3",
     "shiki": "^4.4.3",

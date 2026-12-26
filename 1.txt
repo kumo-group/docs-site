@@ -13,3 +13,18 @@ DELETED src/components/tracking-provider.tsx
 DELETED src/components/utm-persistence.tsx
 Source migration completed.
 Next: run pnpm remove posthog-js
+REMOVED package.json scripts.build:composer
+REMOVE script: generate:rest-api-docs
+REMOVE script: generate:postman-collection
+REMOVE script: fetch-openapi
+REMOVE devDependencies: openapi-to-postmanv2
+REMOVE dependencies: fumadocs-openapi
+REMOVE file: scripts/fetch-openapi.ts
+REMOVE file: scripts/generate-docs.ts
+REMOVE file: scripts/generate-postman-collection.ts
+REMOVE file: src/lib/openapi.ts
+REMOVE file: cache/openapi.json
+REMOVE file: OPENAPI_CACHE.md
+UPDATED pnpm-lock.yaml
+SUCCESS: Prisma REST API generation chain removed
+UPDATED build: pnpm run fetch-openapi && pnpm run last-modified && next build -> pnpm run last-modified && next build
