@@ -71,3 +71,14 @@ Legacy OpenAPI and Sentry cleanup completed
 [2026-12-27T00:54:18+08:00] Preflight: PASS
 [2026-12-27T00:54:18+08:00] Post-write verification: PASS
 [2026-12-27T00:54:18+08:00] Migration completed successfully.
+[docs-site-cleanup] Starting preflight
+[docs-site-cleanup] Backup created: .migration-backup/docs-site-cleanup-20261227-012552
+[docs-site-cleanup] UPDATED src/lib/urls.ts
+[docs-site-cleanup] UPDATED src/app/layout.tsx
+[docs-site-cleanup] UPDATED src/app/(docs)/(default)/[[...slug]]/page.tsx
+[docs-site-cleanup] UPDATED src/app/global.css
+[docs-site-cleanup] UPDATED src/app/robots-origin.txt/route.ts
+[docs-site-cleanup] UPDATED next.config.mjs
+[docs-site-cleanup] UPDATED README.md
+[docs-site-cleanup] Completed: 7 files updated
+[docs-site-cleanup] Backup retained; no build or test commands were run

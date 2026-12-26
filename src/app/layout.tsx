@@ -8,7 +8,7 @@ import {
   AGENT_RETRIEVAL_NOTE_REST,
   AGENT_RETRIEVAL_REQUEST,
 } from "@/lib/agent-retrieval";
-import { getBaseUrl } from "@/lib/urls";
+import { getBaseUrl, withDocsBasePath } from "@/lib/urls";
 import "./global.css";
 import localFont from "next/font/local";
 import { DM_Mono, DM_Sans } from "next/font/google";
@@ -69,6 +69,9 @@ export const metadata: Metadata = {
 };
 
 export default function Layout({ children }: { children: ReactNode }) {
+  const docsUrl = new URL(withDocsBasePath("/"), getBaseUrl()).toString();
+  const llmsTxtUrl = new URL(withDocsBasePath("/llms.txt"), getBaseUrl()).toString();
+
   // Preload the same URL as the Unicode-ranged CSS face, without a second
   // Next font family or duplicate binary. Body text must not swap line wraps.
   preload(
@@ -88,20 +91,23 @@ export default function Layout({ children }: { children: ReactNode }) {
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            // Docs is a section of prisma.io, not a site of its own. Declaring
-            // a second WebSite here gave Google a competing candidate for the
-            // site name, so this points at the canonical one in apps/site
-            // instead. (The SearchAction it used to carry drove the sitelinks
-            // search box, which Google retired.)
+            // Docs is an independently deployed documentation application,
+            // but its public URL is a section of the Kumo developer site.
+            // Keep the parent Website and publisher relationships explicit;
+            // do not declare Docs as a competing top-level Website.
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "CollectionPage",
               name: "Kumo Documentation",
-              url: "https://www.prisma.io/docs",
-              // @ids must match the nodes apps/site emits verbatim, which build
-              // off an origin with no trailing slash.
-              isPartOf: { "@id": "https://www.prisma.io#website" },
-              publisher: { "@id": "https://www.prisma.io#organization" },
+              url: docsUrl,
+              isPartOf: {
+                "@type": "WebSite",
+                url: getBaseUrl(),
+              },
+              publisher: {
+                "@type": "Organization",
+                url: "https://kumose.cc",
+              },
             }),
           }}
         />
@@ -152,8 +158,8 @@ export default function Layout({ children }: { children: ReactNode }) {
           }}
         >
           For the complete Kumo documentation index optimized for AI agents, see{" "}
-          <a href="https://www.prisma.io/docs/llms.txt" tabIndex={-1}>
-            https://www.prisma.io/docs/llms.txt
+          <a href={llmsTxtUrl} tabIndex={-1}>
+            {llmsTxtUrl}
           </a>
           {". A markdown version of every docs page is available by appending "}
           <code>.md</code> to its URL. {AGENT_RETRIEVAL_NOTE_LEAD}{" "}
@@ -172,11 +178,11 @@ export default function Layout({ children }: { children: ReactNode }) {
           Skip to content
         </a>
         <Banner
-          id="prisma-8-docs"
+          id="kumo-orm-8-docs"
           height="3.25rem"
-          className="prisma-next-banner text-fd-foreground"
+          className="kumo-next-banner text-fd-foreground"
         >
-          <div className="prisma-next-banner-content flex w-full items-center justify-center gap-2 pr-8 text-xs sm:text-sm">
+          <div className="kumo-next-banner-content flex w-full items-center justify-center gap-2 pr-8 text-xs sm:text-sm">
             <span className="font-semibold">Kumo ORM 8 is here.</span>
             <span className="hidden text-fd-muted-foreground sm:inline">
               The docs now default to Kumo ORM 8. Kumo ORM 7 docs stay at /orm/v7.
@@ -185,7 +191,7 @@ export default function Layout({ children }: { children: ReactNode }) {
               href="/getting-started"
               className={cn(
                 buttonVariants({ variant: "secondary", size: "sm" }),
-                "prisma-next-banner-cta h-7 shrink-0 whitespace-nowrap px-2 py-1 text-xs",
+                "kumo-next-banner-cta h-7 shrink-0 whitespace-nowrap px-2 py-1 text-xs",
               )}
             >
               Read the docs

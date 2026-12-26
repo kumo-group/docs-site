@@ -1,17 +1,15 @@
 /**
- * Returns the base URL for the site (e.g. https://www.prisma.io).
- * Used for canonical URLs, OpenGraph, and sitemaps.
+ * Returns the public origin of the developer site.
+ *
+ * Docs is independently deployed and mounted at /docs by the developer site.
+ * Keep the origin separate from the docs basePath; withDocsBasePath() owns
+ * the /docs prefix.
  */
 export function getBaseUrl(): string {
   return (
-    process.env.NEXT_PUBLIC_PRISMA_URL ??
-    // Production builds must never fall through to the deployment hostname:
-    // canonicals, sitemap <loc>s, and JSON-LD @ids would silently point at a
-    // Vercel host. Same guard as apps/site.
-    (process.env.NODE_ENV === "production" ? "https://www.prisma.io" : null) ??
+    process.env.NEXT_PUBLIC_SITE_ORIGIN ??
+    (process.env.NODE_ENV === "production" ? "https://dev.kumose.cc" : null) ??
     (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : null) ??
-    // PORT covers local runs on a non-default port; when Next auto-increments
-    // past a busy 3001 no env var records it, so links may still say 3001.
     `http://localhost:${process.env.PORT ?? "3001"}`
   );
 }

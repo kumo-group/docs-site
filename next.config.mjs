@@ -56,13 +56,12 @@ const config = {
         permanent: true,
         basePath: false,
       },
-      // Direct hits on the docs origin host (docs.prisma.io/robots.txt) get a
-      // disallow-all robots.txt so the duplicate host is not crawled. Google
-      // follows robots.txt redirects and treats the target as this host's
-      // robots file. A basePath-free rewrite is not allowed for internal
-      // destinations, hence the redirect. The canonical
-      // www.prisma.io/robots.txt is served by apps/site and never reaches
-      // this app.
+      // Direct hits on this independently deployed application's origin
+      // receive a disallow-all robots.txt so the deployment hostname cannot
+      // compete with the public /docs URLs. The developer site's root
+      // /robots.txt is owned by that site and never reaches this app.
+      // A basePath-free rewrite is not suitable for this internal destination,
+      // hence the redirect to the app's robots-origin.txt route.
       {
         source: "/robots.txt",
         destination: "/docs/robots-origin.txt",

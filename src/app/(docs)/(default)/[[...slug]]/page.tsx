@@ -138,7 +138,7 @@ export default async function Page({ params }: { params: Promise<PageParams> }) 
               data-markdown-ignore
             >
               <EditOnGitHub
-                href={`https://github.com/prisma/docs/edit/main/apps/docs/content/docs/${page.path}`}
+                href={`https://github.com/kumo-group/docs-site/edit/master/content/docs/${page.path}`}
               />
               {lastModified && <PageLastUpdate date={lastModified} />}
             </div>
