@@ -11,7 +11,6 @@ import { docsLastModified } from "@/lib/last-modified";
 import { BADGE_TYPES } from "@/lib/badge-types";
 import { npmToVlt } from "@/lib/npm-to-vlt";
 import { rehypeCodeOptions } from "@kumo-group/docs-ui/mdx/rehype-code-options";
-import type { LanguageRegistration } from "shiki";
 
 // npm-to-yarn only converts the last line of multi-line strings,
 // so we split, convert each line, and rejoin.
@@ -93,13 +92,6 @@ export const docs = defineDocs({
 });
 
 
-const prismaOutputLanguage: LanguageRegistration = {
-  name: "prisma-output",
-  scopeName: "source.prisma-output",
-  patterns: [],
-  repository: {},
-};
-
 export default defineConfig({
   // Dates come from cache/last-modified.json, written before the build from
   // full git history (fetched when the build host has none); see
@@ -109,7 +101,6 @@ export default defineConfig({
     // Class-based Shiki token colours instead of a style attribute per token.
     rehypeCodeOptions: {
         ...rehypeCodeOptions,
-        langs: [...(rehypeCodeOptions.langs ?? []), prismaOutputLanguage],
       },
     remarkPlugins: [
       remarkDirective,

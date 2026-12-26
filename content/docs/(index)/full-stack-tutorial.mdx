@@ -219,17 +219,7 @@ npm run build
 npx prisma deploy
 ```
 
-Composer creates a project named after your module, in the region from the `composer` section of `prisma.config.ts`, provisions the Kumo Postgres database declared in `module.ts`, connects it to the service, and starts the app. There is no environment file to pass, because the deployed database comes from the declaration exactly as the local one did. When everything is up, the deploy prints the service's `prisma.build` URL, then each part of your app next to the platform resource it became:
-
-```prisma-output no-copy
-my-app.app: https://xyz.ewr.prisma.build
-✔ Deployed my-app to production in 1m 38s.
-
-Address          Deployed
-my-app.database  postgres-database db_abc123
-my-app.app       compute-service cps_xyz
-```
-
+Composer creates a project named after your module, in the region from the `composer` section of `prisma.config.ts`, provisions the Kumo Postgres database declared in `module.ts`, connects it to the service, and starts the app. There is no environment file to pass, because the deployed database comes from the declaration exactly as the local one did.
 :::warning[The module name must be unique in your workspace]
 
 `deploy` looks the module name up in your workspace and reuses the project this module deployed before rather than creating another. If a `my-app` project exists whose hosted state the CLI cannot verify (one you created by hand and added a database to, or one an older version of Composer deployed, for example), the deploy stops with `HostedStateBootstrapError` and names a project id you did not choose. Deploy under a different name with [`--name`](/cli/deploy#flags), or rename the module in `module.ts`:

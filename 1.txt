@@ -42,3 +42,32 @@ UPDATED src/app/global-error.tsx
 REMOVED src/components/api-page.client.tsx
 REMOVED src/components/api-page.tsx
 Legacy OpenAPI and Sentry cleanup completed
+[2026-12-27T00:53:24+08:00] === Remove prisma-output language support and example ===
+[2026-12-27T00:53:24+08:00] Repository: /Users/cyclone/github/kumo-group/docs-site
+[2026-12-27T00:53:24+08:00] [source.config.ts]
+[2026-12-27T00:53:24+08:00]   removed: LanguageRegistration import
+[2026-12-27T00:53:24+08:00]   removed: prismaOutputLanguage definition
+[2026-12-27T00:53:24+08:00]   removed: prismaOutputLanguage registration
+[2026-12-27T00:53:24+08:00] [src/lib/llm-markdown.ts]
+[2026-12-27T00:53:24+08:00]   already absent: prisma-output conversion helper
+[2026-12-27T00:53:24+08:00]   removed: fenced block language conversion call
+[2026-12-27T00:53:24+08:00] [content/docs/(index)/full-stack-tutorial.mdx]
+[2026-12-27T00:53:24+08:00]   removed: deployment output explanation and prisma-output example
+[2026-12-27T00:53:24+08:00] ERROR: RuntimeError: Preflight failed for src/lib/llm-markdown.ts: remaining ['prisma-output', 'withPlainKumoOutputLanguage']
+[2026-12-27T00:54:18+08:00] === Remove prisma-output language support and example ===
+[2026-12-27T00:54:18+08:00] Repository: /Users/cyclone/github/kumo-group/docs-site
+[2026-12-27T00:54:18+08:00] [source.config.ts]
+[2026-12-27T00:54:18+08:00]   removed: LanguageRegistration import
+[2026-12-27T00:54:18+08:00]   removed: prismaOutputLanguage definition
+[2026-12-27T00:54:18+08:00]   removed: prismaOutputLanguage registration
+[2026-12-27T00:54:18+08:00] [src/lib/llm-markdown.ts]
+[2026-12-27T00:54:18+08:00]   removed: prisma-output conversion helper
+[2026-12-27T00:54:18+08:00]   removed: fenced block language conversion call
+[2026-12-27T00:54:18+08:00] [content/docs/(index)/full-stack-tutorial.mdx]
+[2026-12-27T00:54:18+08:00]   removed: deployment output explanation and prisma-output example
+[2026-12-27T00:54:18+08:00] updated: source.config.ts
+[2026-12-27T00:54:18+08:00] updated: src/lib/llm-markdown.ts
+[2026-12-27T00:54:18+08:00] updated: content/docs/(index)/full-stack-tutorial.mdx
+[2026-12-27T00:54:18+08:00] Preflight: PASS
+[2026-12-27T00:54:18+08:00] Post-write verification: PASS
+[2026-12-27T00:54:18+08:00] Migration completed successfully.
