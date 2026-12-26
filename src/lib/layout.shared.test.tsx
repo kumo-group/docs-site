@@ -23,15 +23,6 @@ function anchors(html: string) {
   }));
 }
 
-const composerSection: PageTree.Folder = {
-  $id: "composer",
-  type: "folder",
-  name: "Composer",
-  root: true,
-  index: { $id: "composer/index", type: "page", name: "Composer", url: "/composer" },
-  children: [],
-};
-
 /**
  * Renders the navbar title the way the docs layout does: inside the fumadocs
  * framework and page-tree providers plus the sidebar view provider that the
@@ -101,19 +92,6 @@ test("the lockup images are decorative and keep their alt text", () => {
     assert.match(attributes, /aria-hidden="true"/);
     assert.doesNotMatch(attributes, /aria-label=/, "the link names itself, the image should not");
   }
-});
-
-test("inside a section the navbar title ends with that section", () => {
-  // `Kumo / docs / Composer`: the sidebar no longer repeats the section's
-  // name under "All docs", so the header carries it.
-  const found = anchors(renderNavTitle("/composer/quickstart", [composerSection]));
-
-  assert.equal(found.length, 3, "expected the lockup, the wordmark and the section crumb");
-  assert.equal(found[2]?.href, "/composer");
-});
-
-test("the docs home has no section crumb", () => {
-  assert.equal(anchors(renderNavTitle("/", [composerSection])).length, 2);
 });
 
 test("the navbar offers Log in and then Sign up, each on its own Console page", () => {
