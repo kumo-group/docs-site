@@ -1,0 +1,8 @@
+allowBuilds:
+  '@fingerprintjs/fingerprintjs-pro-react': false
+  '@sentry/cli': true
+  core-js: true
+  esbuild: true
+minimumReleaseAgeExclude:
+  - '@kumo-group/docs-ui@0.3.0'
+  - '@kumo-group/eclipse@0.0.7'
