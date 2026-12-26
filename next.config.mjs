@@ -1,5 +1,4 @@
 import { withMarkdownSuffixes } from "./markdown-redirects.mjs";
-import { withSentryConfig } from "@sentry/nextjs/config";
 import { createMDX } from "fumadocs-mdx/next";
 
 const withMDX = createMDX();
@@ -1636,17 +1635,4 @@ const config = {
   },
 };
 
-export default withSentryConfig(withMDX(config), {
-  org: "prisma-ch",
-  project: "javascript-nextjs",
-  authToken: process.env.SENTRY_AUTH_TOKEN,
-  tunnelRoute: "/monitoring",
-  silent: !process.env.CI,
-  widenClientFileUpload: true,
-  webpack: {
-    automaticVercelMonitors: true,
-    treeshake: {
-      removeDebugLogging: true,
-    },
-  },
-});
+export default withMDX(config);

@@ -28,3 +28,9 @@ REMOVE file: OPENAPI_CACHE.md
 UPDATED pnpm-lock.yaml
 SUCCESS: Prisma REST API generation chain removed
 UPDATED build: pnpm run fetch-openapi && pnpm run last-modified && next build -> pnpm run last-modified && next build
+REMOVED sentry.edge.config.ts
+REMOVED sentry.server.config.ts
+REMOVED src/instrumentation-client.ts
+REMOVED src/instrumentation.ts
+Running pnpm install --lockfile-only
+Sentry removal completed
