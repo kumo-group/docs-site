@@ -1,13 +1,6 @@
 "use client";
-import { useEffect } from "react";
-import * as Sentry from "@sentry/nextjs";
-import { DocsLayout } from "@/components/layout/notebook";
 
-export default function GlobalError({ error }: { error: Error & { digest?: string } }) {
-  useEffect(() => {
-    Sentry.captureException(error);
-  }, [error]);
-
+export default function GlobalError(_props: { error: Error & { digest?: string } }) {
   return (
     <html>
       <head>
@@ -99,7 +92,7 @@ export default function GlobalError({ error }: { error: Error & { digest?: strin
           Error
         </h1>
         <p className="subtitle">Something went wrong</p>
-        <a href="https://www.prisma.io/docs">Go to docs</a>
+        <a href="https://dev.kumose.cc/docs">Go to docs</a>
       </body>
     </html>
   );

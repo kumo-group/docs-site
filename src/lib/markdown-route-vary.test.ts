@@ -64,7 +64,7 @@ test("the proxy's rewrite appends the same Vary", async () => {
         "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; ChatGPT-User/1.0; +https://openai.com/bot",
     },
   ] as Record<string, string>[]) {
-    const response = proxy(new NextRequest("https://www.prisma.io/docs/orm", { headers }));
+    const response = proxy(new NextRequest("https://dev.kumose.cc/docs/orm", { headers }));
     assert.ok(response.headers.get("x-middleware-rewrite"), "expected a rewrite");
     assert.equal(response.headers.get("vary"), AGENT_MARKDOWN_VARY);
   }

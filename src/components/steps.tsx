@@ -18,7 +18,7 @@ import { type ReactNode, useEffect, useRef, useState } from "react";
  * "1." of its own. Pin the old anchor with `[#…]` when converting a page that
  * used numbered headings, so existing links keep working.
  *
- * Light as a state (prisma.io/brand): the step being read gets a darker
+ * Light as a state (dev.kumose.cc/brand): the step being read gets a darker
  * marker, and its stretch of the rail a faint spectrum. Only that one segment
  * lights; nothing animates on its own. The .md / llms output numbers the
  * headings instead (llm-markdown.ts).

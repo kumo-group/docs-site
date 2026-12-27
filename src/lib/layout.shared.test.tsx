@@ -6,7 +6,7 @@ import type * as PageTree from "fumadocs-core/page-tree";
 import { TreeContextProvider } from "@fumadocs/base-ui/contexts/tree";
 import { authLinks, baseOptions } from "./layout.shared";
 import type { ButtonItemType } from "../components/layout/link-item";
-import { textContent } from "@prisma-docs/ui/lib/html-text";
+import { textContent } from "@kumo-group/docs-ui/lib/html-text";
 
 /**
  * Every anchor the docs shell renders on every page. An anchor whose only child
@@ -22,15 +22,6 @@ function anchors(html: string) {
     href: /href="([^"]*)"/.exec(attributes)?.[1] ?? "",
   }));
 }
-
-const composerSection: PageTree.Folder = {
-  $id: "composer",
-  type: "folder",
-  name: "Composer",
-  root: true,
-  index: { $id: "composer/index", type: "page", name: "Composer", url: "/composer" },
-  children: [],
-};
 
 /**
  * Renders the navbar title the way the docs layout does: inside the fumadocs
@@ -67,9 +58,9 @@ test("every anchor in the docs navbar title has an accessible name", () => {
 });
 
 test("the Kumo lockup link is named for both assistive tech and text-only crawlers", () => {
-  const lockup = anchors(renderNavTitle()).find((a) => a.href === "https://www.prisma.io");
+  const lockup = anchors(renderNavTitle()).find((a) => a.href === "https://dev.kumose.cc");
 
-  assert.ok(lockup, "expected a link to www.prisma.io");
+  assert.ok(lockup, "expected a link to dev.kumose.cc");
   assert.equal(lockup.ariaLabel, "Kumo home");
   assert.equal(lockup.text, "Kumo home", "expected visually hidden anchor text");
 });
@@ -103,19 +94,6 @@ test("the lockup images are decorative and keep their alt text", () => {
   }
 });
 
-test("inside a section the navbar title ends with that section", () => {
-  // `Kumo / docs / Composer`: the sidebar no longer repeats the section's
-  // name under "All docs", so the header carries it.
-  const found = anchors(renderNavTitle("/composer/quickstart", [composerSection]));
-
-  assert.equal(found.length, 3, "expected the lockup, the wordmark and the section crumb");
-  assert.equal(found[2]?.href, "/composer");
-});
-
-test("the docs home has no section crumb", () => {
-  assert.equal(anchors(renderNavTitle("/", [composerSection])).length, 2);
-});
-
 test("the navbar offers Log in and then Sign up, each on its own Console page", () => {
   const buttons = authLinks.filter((item): item is ButtonItemType => item.type === "button");
 
@@ -125,9 +103,9 @@ test("the navbar offers Log in and then Sign up, each on its own Console page", 
       return [item.text, `${url.origin}${url.pathname}`];
     }),
     [
-      ["Log in", "https://console.prisma.io/login"],
+      ["Log in", "https://console.kumose.cc/login"],
       // Not the Console root: signed out, it redirects to /login and drops the query.
-      ["Sign up", "https://console.prisma.io/sign-up"],
+      ["Sign up", "https://console.kumose.cc/sign-up"],
     ],
   );
   // No hardcoded UTM parameters: they would override the visitor's own,

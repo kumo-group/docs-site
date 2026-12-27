@@ -2,7 +2,7 @@
 import { Fragment, useState, type ReactNode } from "react";
 import Link from "fumadocs-core/link";
 import { usePathname } from "fumadocs-core/framework";
-import { cn } from "@prisma-docs/ui/lib/cn";
+import { cn } from "@kumo-group/docs-ui/lib/cn";
 import { useCurrentSection, useSectionTabs } from "../use-current-section";
 import { sidebarSectionGroups } from "../../../lib/sidebar-sections";
 import { getVersionedNavPathname } from "../../../lib/version";

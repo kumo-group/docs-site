@@ -48,7 +48,7 @@ In your Vercel project settings:
 The newsletter form is available through the `FooterNewsletterForm` component:
 
 ```tsx
-import { FooterNewsletterForm } from "@prisma-docs/ui/components/newsletter";
+import { FooterNewsletterForm } from "@kumo-group/docs-ui/components/newsletter";
 
 export default function Page() {
   return <FooterNewsletterForm blog={false} />;
@@ -149,7 +149,7 @@ List membership, source attribution, one-time welcome dispatch, and template sel
 ## CORS Configuration
 
 The API is configured to allow requests from:
-- https://prisma.io
-- https://www.prisma.io
+- https://dev.kumose.cc
+- https://dev.kumose.cc
 
 To add more origins, update the route's `allowedOrigins`.

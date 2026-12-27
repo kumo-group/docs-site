@@ -3,7 +3,7 @@ import { type ComponentProps, type ReactNode, useEffect, useState } from "react"
 import { usePathname } from "fumadocs-core/framework";
 import { isActive, isActiveAny } from "../../lib/urls";
 import { getVersionedNavPathname } from "../../lib/version";
-import { getUtmParams, hasUtmParams } from "@prisma-docs/ui/lib/utm";
+import { getUtmParams, hasUtmParams } from "@kumo-group/docs-ui/lib/utm";
 import Link from "fumadocs-core/link";
 
 function useUtmHref(base: string): string {
@@ -51,7 +51,7 @@ interface WithHref {
   preserveDocsVersion?: boolean;
   /**
    * Optional list of paths that make this link active (exact or nested).
-   * Use for catch-all links that should be active on e.g. `/`, `/prisma-orm/*`, `/prisma-postgres/*`.
+   * Use for catch-all links that should be active on e.g. `/`, `/orm/*`, `/postgres/*`.
    * When set, this overrides the default active behavior based on `url` and `active`.
    */
   activePaths?: string[];

@@ -72,7 +72,7 @@ function splitDestination(destination) {
  * before it where one rule cannot express both. Rules outside /docs, rules
  * with `has`/`missing` or `basePath: false`, and file-like or fragment sources
  * are returned as they were written. So are trailing-slash sources: their `.md`
- * form would be the URL without the slash, and www.prisma.io strips a trailing
+ * form would be the URL without the slash, and dev.kumose.cc strips a trailing
  * slash (308) before these rules run, so such a rule only ever answers HTML.
  */
 export function withMarkdownSuffix(rule, { basePath = "" } = {}) {

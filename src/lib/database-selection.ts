@@ -1,6 +1,6 @@
-import { escapeTabValue } from "@prisma/eclipse";
+import { escapeTabValue } from "@kumo-group/eclipse";
 
-export const DATABASE_STORAGE_KEY = "prisma-docs-database";
+export const DATABASE_STORAGE_KEY = "kumo-docs-database";
 
 // Keep link values independent of display labels and Radix's escaped tab IDs.
 export const DATABASES = [

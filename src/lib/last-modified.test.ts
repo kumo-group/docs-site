@@ -92,36 +92,36 @@ test("resolveRemote uses Vercel's, then GitHub Actions', then an https origin", 
   assert.equal(
     resolveRemote({
       VERCEL_GIT_PROVIDER: "github",
-      VERCEL_GIT_REPO_OWNER: "prisma",
-      VERCEL_GIT_REPO_SLUG: "web",
+      VERCEL_GIT_REPO_OWNER: "example-org",
+      VERCEL_GIT_REPO_SLUG: "docs-site",
       GITHUB_SERVER_URL: "https://github.com",
       GITHUB_REPOSITORY: "someone/else",
     }),
-    "https://github.com/prisma/web.git",
+    "https://github.com/example-org/docs-site.git",
   );
   assert.equal(
-    resolveRemote({ GITHUB_SERVER_URL: "https://github.com", GITHUB_REPOSITORY: "prisma/web" }),
-    "https://github.com/prisma/web.git",
+    resolveRemote({ GITHUB_SERVER_URL: "https://github.com", GITHUB_REPOSITORY: "example-org/docs-site" }),
+    "https://github.com/example-org/docs-site.git",
   );
   assert.equal(
-    resolveRemote({}, "https://github.com/prisma/web\n"),
-    "https://github.com/prisma/web",
+    resolveRemote({}, "https://github.com/example-org/docs-site\n"),
+    "https://github.com/example-org/docs-site",
   );
   // A build must not wait for SSH credentials, and other providers are not mapped.
-  assert.equal(resolveRemote({}, "git@github.com:prisma/web.git"), undefined);
+  assert.equal(resolveRemote({}, "git@github.com:example-org/docs-site.git"), undefined);
   assert.equal(
     resolveRemote({
       VERCEL_GIT_PROVIDER: "gitlab",
-      VERCEL_GIT_REPO_OWNER: "prisma",
-      VERCEL_GIT_REPO_SLUG: "web",
+      VERCEL_GIT_REPO_OWNER: "example-org",
+      VERCEL_GIT_REPO_SLUG: "docs-site",
     }),
     undefined,
   );
   assert.equal(
     resolveRemote({
       VERCEL_GIT_PROVIDER: "github",
-      VERCEL_GIT_REPO_OWNER: "prisma/../x",
-      VERCEL_GIT_REPO_SLUG: "web",
+      VERCEL_GIT_REPO_OWNER: "example-org/../x",
+      VERCEL_GIT_REPO_SLUG: "docs-site",
     }),
     undefined,
   );
@@ -139,12 +139,12 @@ test("resolveCommit prefers the checked-out commit and accepts only full SHAs", 
 test("describeGitError keeps git's first stderr line and hides URL credentials", () => {
   const error = Object.assign(new Error("Command failed: git fetch"), {
     stderr:
-      "\nfatal: unable to access 'https://x-access-token:secret@github.com/prisma/web.git/': " +
+      "\nfatal: unable to access 'https://x-access-token:secret@github.com/example-org/docs-site.git/': " +
       "Could not resolve host: github.com\nmore\n",
   });
   assert.equal(
     describeGitError(error),
-    "fatal: unable to access 'https://***@github.com/prisma/web.git/': Could not resolve host: github.com",
+    "fatal: unable to access 'https://***@github.com/example-org/docs-site.git/': Could not resolve host: github.com",
   );
   // No stderr (git missing, timeout): the spawn error.
   assert.equal(
@@ -291,8 +291,8 @@ describe("collectLastModified against real repositories", () => {
     });
     const vercel = {
       VERCEL_GIT_PROVIDER: "github",
-      VERCEL_GIT_REPO_OWNER: "prisma",
-      VERCEL_GIT_REPO_SLUG: "web",
+      VERCEL_GIT_REPO_OWNER: "example-org",
+      VERCEL_GIT_REPO_SLUG: "docs-site",
       VERCEL_GIT_COMMIT_SHA: originHead,
     };
     const manifest = collectLastModified({

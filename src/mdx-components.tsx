@@ -1,6 +1,5 @@
 import defaultMdxComponents from "fumadocs-ui/mdx";
-import { Youtube } from "@prisma-docs/ui/components/youtube";
-import { APIPage } from "@/components/api-page";
+import { Youtube } from "@kumo-group/docs-ui/components/youtube";
 import { CodeBlock } from "@/components/code-block";
 import { ConceptAnimation } from "@/components/concept-animation";
 import { DatabaseCodeTabs } from "@/components/database-code-tabs";
@@ -30,7 +29,7 @@ import { PackedCode, PackedInline } from "@/components/packed-markup";
 import { Steps } from "@/components/steps";
 import { onlyCodeElement, packInline, packLines } from "@/lib/packed-markup";
 import { withDocsBasePath } from "@/lib/urls";
-import { cn } from "@prisma-docs/ui/lib/cn";
+import { cn } from "@kumo-group/docs-ui/lib/cn";
 
 import { type ComponentProps, type ReactNode, cloneElement, createElement } from "react";
 import type { MDXComponents } from "mdx/types";
@@ -54,7 +53,7 @@ import {
   Input,
   Alert,
   Button,
-} from "@prisma/eclipse";
+} from "@kumo-group/eclipse";
 
 function withDocsBasePathForImageSrc(src: unknown): unknown {
   if (typeof src !== "string") return src;
@@ -150,7 +149,6 @@ export function getMDXComponents(components?: MDXComponents): MDXComponents {
     CodeBlockTab,
     Accordion,
     Accordions,
-    APIPage,
     AgentPrompt,
     // Same custom bucket the sidebar's Storage entry uses (lucide has none).
     Bucket: BucketIcon,

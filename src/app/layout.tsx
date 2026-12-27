@@ -1,14 +1,9 @@
 import { preload } from "react-dom";
-import "@prisma-docs/ui/search.css";
+import "@kumo-group/docs-ui/search.css";
 import { Provider } from "@/components/provider";
 import { buttonVariants } from "@/components/ui/button";
-import { cn } from "@prisma-docs/ui/lib/cn";
-import {
-  AGENT_RETRIEVAL_NOTE_LEAD,
-  AGENT_RETRIEVAL_NOTE_REST,
-  AGENT_RETRIEVAL_REQUEST,
-} from "@/lib/agent-retrieval";
-import { getBaseUrl } from "@/lib/urls";
+import { cn } from "@kumo-group/docs-ui/lib/cn";
+import { getBaseUrl, withDocsBasePath } from "@/lib/urls";
 import "./global.css";
 import localFont from "next/font/local";
 import { DM_Mono, DM_Sans } from "next/font/google";
@@ -16,12 +11,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Link from "next/link";
 import Script from "next/script";
-import { FontAwesomeScript as EclipseFA } from "@prisma/eclipse";
-import { GoogleTagManager } from "@prisma-docs/ui/components/google-tag-manager";
-import { OpenAiPixel } from "@prisma-docs/ui/components/openai-pixel";
-import { FreebuffPixel } from "@prisma-docs/ui/components/freebuff-pixel";
-import { ToltScript } from "@prisma-docs/ui/components/tolt-script";
-import { PromptwatchScript } from "@prisma-docs/ui/components/promptwatch-script";
+import { FontAwesomeScript as EclipseFA } from "@kumo-group/eclipse";
 import { Banner } from "fumadocs-ui/components/banner";
 import { ArrowRightIcon } from "lucide-react";
 
@@ -32,7 +22,7 @@ import { ArrowRightIcon } from "lucide-react";
 // latin-ext subset is served by the plain "Sora" @font-face in the package's
 // fonts.css, which sits directly behind this variable in the family stack.
 const sora = localFont({
-  src: "../../../../packages/eclipse/src/static/fonts/SoraVF-latin.woff2",
+  src: "../../node_modules/@kumo-group/eclipse/dist/static/fonts/SoraVF-latin.woff2",
   weight: "100 800",
   style: "normal",
   variable: "--font-sora",
@@ -41,7 +31,7 @@ const sora = localFont({
 
 // Code face — unchanged by the rebrand.
 const monaSansMono = localFont({
-  src: "../../../../packages/eclipse/src/static/fonts/MonaSansMonoVF.woff2",
+  src: "../../node_modules/@kumo-group/eclipse/dist/static/fonts/MonaSansMonoVF.woff2",
   variable: "--font-mona-mono",
   display: "swap",
   weight: "200 900",
@@ -74,11 +64,14 @@ export const metadata: Metadata = {
 };
 
 export default function Layout({ children }: { children: ReactNode }) {
+  const docsUrl = new URL(withDocsBasePath("/"), getBaseUrl()).toString();
+  const llmsTxtUrl = new URL(withDocsBasePath("/llms.txt"), getBaseUrl()).toString();
+
   // Preload the same URL as the Unicode-ranged CSS face, without a second
   // Next font family or duplicate binary. Body text must not swap line wraps.
   preload(
     new URL(
-      "../../../../packages/eclipse/src/static/fonts/subsets/InterVariable-latin.woff2",
+      "../../node_modules/@kumo-group/eclipse/dist/static/fonts/subsets/InterVariable-latin.woff2",
       import.meta.url,
     ).href,
     { as: "font", type: "font/woff2", crossOrigin: "anonymous", fetchPriority: "high" },
@@ -93,20 +86,23 @@ export default function Layout({ children }: { children: ReactNode }) {
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            // Docs is a section of prisma.io, not a site of its own. Declaring
-            // a second WebSite here gave Google a competing candidate for the
-            // site name, so this points at the canonical one in apps/site
-            // instead. (The SearchAction it used to carry drove the sitelinks
-            // search box, which Google retired.)
+            // Docs is an independently deployed documentation application,
+            // but its public URL is a section of the Kumo developer site.
+            // Keep the parent Website and publisher relationships explicit;
+            // do not declare Docs as a competing top-level Website.
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "CollectionPage",
               name: "Kumo Documentation",
-              url: "https://www.prisma.io/docs",
-              // @ids must match the nodes apps/site emits verbatim, which build
-              // off an origin with no trailing slash.
-              isPartOf: { "@id": "https://www.prisma.io#website" },
-              publisher: { "@id": "https://www.prisma.io#organization" },
+              url: docsUrl,
+              isPartOf: {
+                "@type": "WebSite",
+                url: getBaseUrl(),
+              },
+              publisher: {
+                "@type": "Organization",
+                url: "https://kumose.cc",
+              },
             }),
           }}
         />
@@ -117,17 +113,7 @@ export default function Layout({ children }: { children: ReactNode }) {
           src="https://cdn-cookieyes.com/client_data/96980f76df67ad5235fc3f0d/script.js"
           strategy="afterInteractive"
         />
-        {/* Google Tag Manager — consent-gated; activates only after CookieYes analytics consent */}
-        <GoogleTagManager section="docs" />
-        {/* ChatGPT ads pixel, consent-gated on the CookieYes advertisement category */}
-        <OpenAiPixel />
-        {/* Freebuff ads pixel: queue stub always, tag only with advertisement consent */}
-        <FreebuffPixel />
-        {/* Tolt affiliate tracking: tolt.js only with analytics consent */}
-        <ToltScript />
-        {/* Promptwatch visitor analytics — cookieless, loaded without a consent gate */}
-        <PromptwatchScript />
-        {/* FontAwesome — icons are non-critical; explicit strategy avoids
+                                                {/* FontAwesome — icons are non-critical; explicit strategy avoids
             Next.js silently defaulting to afterInteractive without a source hint */}
         <Script
           src={EclipseFA}
@@ -145,11 +131,8 @@ export default function Layout({ children }: { children: ReactNode }) {
             keeps it out of the HTML/markdown parity comparison; aria-hidden and
             tabIndex={-1} keep it away from screen readers and the tab order
             (audits read the raw HTML, not the accessibility tree).
-            The last sentence advertises the retrieval endpoint (see
-            lib/agent-retrieval.ts). It is text, not a link, so crawlers do not
-            follow it, and React escapes the <question> placeholder, which
-            would otherwise parse as an element and vanish. data-nosnippet
-            keeps the note out of search-result snippets. */}
+            The directive links to llms.txt and the Markdown version of each
+            page. data-nosnippet keeps it out of search-result snippets. */}
         <div
           data-markdown-ignore
           data-nosnippet
@@ -167,13 +150,11 @@ export default function Layout({ children }: { children: ReactNode }) {
           }}
         >
           For the complete Kumo documentation index optimized for AI agents, see{" "}
-          <a href="https://www.prisma.io/docs/llms.txt" tabIndex={-1}>
-            https://www.prisma.io/docs/llms.txt
+          <a href={llmsTxtUrl} tabIndex={-1}>
+            {llmsTxtUrl}
           </a>
           {". A markdown version of every docs page is available by appending "}
-          <code>.md</code> to its URL. {AGENT_RETRIEVAL_NOTE_LEAD}{" "}
-          <code>{AGENT_RETRIEVAL_REQUEST}</code>
-          {AGENT_RETRIEVAL_NOTE_REST}
+          <code>.md</code> to its URL.
         </div>
         {/* Skip link: the first tab stop, hidden until focused, so keyboard
             readers can jump past the banner, header and sidebar (about 37
@@ -187,11 +168,11 @@ export default function Layout({ children }: { children: ReactNode }) {
           Skip to content
         </a>
         <Banner
-          id="prisma-8-docs"
+          id="kumo-orm-8-docs"
           height="3.25rem"
-          className="prisma-next-banner text-fd-foreground"
+          className="kumo-next-banner text-fd-foreground"
         >
-          <div className="prisma-next-banner-content flex w-full items-center justify-center gap-2 pr-8 text-xs sm:text-sm">
+          <div className="kumo-next-banner-content flex w-full items-center justify-center gap-2 pr-8 text-xs sm:text-sm">
             <span className="font-semibold">Kumo ORM 8 is here.</span>
             <span className="hidden text-fd-muted-foreground sm:inline">
               The docs now default to Kumo ORM 8. Kumo ORM 7 docs stay at /orm/v7.
@@ -200,7 +181,7 @@ export default function Layout({ children }: { children: ReactNode }) {
               href="/getting-started"
               className={cn(
                 buttonVariants({ variant: "secondary", size: "sm" }),
-                "prisma-next-banner-cta h-7 shrink-0 whitespace-nowrap px-2 py-1 text-xs",
+                "kumo-next-banner-cta h-7 shrink-0 whitespace-nowrap px-2 py-1 text-xs",
               )}
             >
               Read the docs

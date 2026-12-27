@@ -2,7 +2,7 @@
 import * as Primitive from "fumadocs-core/toc";
 import { stripTocLinks } from "../../lib/toc-title";
 import { type ComponentProps, useEffect, useRef, useState } from "react";
-import { cn } from "@prisma-docs/ui/lib/cn";
+import { cn } from "@kumo-group/docs-ui/lib/cn";
 import { TocThumb, useTOCItems } from "./index";
 import { mergeRefs } from "../../lib/merge-refs";
 import { useTranslations } from "@fuma-translate/react";

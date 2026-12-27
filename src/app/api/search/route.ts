@@ -1,1 +1,1 @@
-export { GET } from "@prisma-docs/ui/lib/unified-search";
+export { GET } from "@kumo-group/docs-ui/lib/unified-search";

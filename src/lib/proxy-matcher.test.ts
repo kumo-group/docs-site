@@ -45,7 +45,7 @@ test("matches docs pages, including the root", () => {
   for (const pathname of [
     "/",
     "/postgres/overview",
-    "/orm/v7/reference/prisma-client-reference",
+    "/turalyon/routing/parameters",
     "/orm/v7/",
   ]) {
     assert.ok(matchesPath(pathname), `${pathname} should reach the proxy`);
@@ -61,7 +61,7 @@ test("never matches framework or static asset paths", () => {
     "/rss.xml",
     "/sitemap.xml",
     "/og/postgres/overview/image.png",
-    "/orm/v7/reference/prisma-client-reference.md",
+    "/turalyon/routing/parameters.md",
     "/llms.txt",
   ]) {
     assert.ok(!matchesPath(pathname), `${pathname} should not reach the proxy`);

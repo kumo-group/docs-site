@@ -14,7 +14,7 @@ import {
 } from "react";
 import { ArrowLeft, ArrowRight, ChevronDown, ChevronRight } from "lucide-react";
 import Link from "fumadocs-core/link";
-import { cn } from "@prisma-docs/ui/lib/cn";
+import { cn } from "@kumo-group/docs-ui/lib/cn";
 import { useTranslations } from "@fuma-translate/react";
 import { useTreeContext, useTreePath } from "@fumadocs/base-ui/contexts/tree";
 import type * as PageTree from "fumadocs-core/page-tree";

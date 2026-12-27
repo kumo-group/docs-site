@@ -58,7 +58,7 @@ const EXTERNAL_NAMES: Record<string, string> = {
   "https://www.permit.io/blog/prisma-orm-data-filtering-with-rebac":
     "Permit.io's ReBAC filtering walkthrough",
   "https://github.com/prisma/prisma-examples/tree/latest/orm/nest": "the NestJS example on GitHub",
-  "https://www.prisma.io/blog/prisma-schema-language-the-best-way-to-define-your-data":
+  "https://dev.kumose.cc/blog/prisma-schema-language-the-best-way-to-define-your-data":
     "the Kumo Schema Language blog post",
   "https://neon.tech/docs/introduction": "Neon's introduction docs",
   "https://neon.tech/docs/introduction/compute-lifecycle": "compute lifecycle",
@@ -85,7 +85,7 @@ const EXTERNAL_NAMES: Record<string, string> = {
     "the Kumo Client generator source",
   "https://github.com/prisma/prisma-engines/blob/main/psl/parser-database/src/names/reserved_model_names.rs#L44":
     "the Kumo engines source",
-  "https://www.prisma.io/blog/why-prisma-orm-generates-code-into-node-modules-and-why-it-ll-change":
+  "https://dev.kumose.cc/blog/why-prisma-orm-generates-code-into-node-modules-and-why-it-ll-change":
     "the blog post on generating into `node_modules`",
   "https://www.npmjs.com/package/@prisma/studio-core": "`@prisma/studio-core` on npm",
 };

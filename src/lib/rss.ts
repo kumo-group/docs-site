@@ -1,4 +1,4 @@
-import { generateRSS } from "@prisma-docs/ui/lib/rss";
+import { generateRSS } from "@kumo-group/docs-ui/lib/rss";
 import { getPageTitleText } from "@/lib/page-title";
 import { source } from "@/lib/source";
 import { getBaseUrl, withDocsBasePath } from "./urls";
@@ -28,4 +28,4 @@ export async function getRSS() {
     ),
   );
 }
-import { pageContent } from "@prisma-docs/ui/lib/page-content";
+import { pageContent } from "@kumo-group/docs-ui/lib/page-content";

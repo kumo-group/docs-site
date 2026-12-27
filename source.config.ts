@@ -9,8 +9,7 @@ import remarkConsoleUtm from "@/lib/remark-console-utm";
 import remarkDarkImage from "@/lib/remark-dark-image";
 import { docsLastModified } from "@/lib/last-modified";
 import { BADGE_TYPES } from "@/lib/badge-types";
-import { npmToVlt } from "@/lib/npm-to-vlt";
-import { rehypeCodeOptions } from "@prisma-docs/ui/mdx/rehype-code-options";
+import { rehypeCodeOptions } from "@kumo-group/docs-ui/mdx/rehype-code-options";
 
 // npm-to-yarn only converts the last line of multi-line strings,
 // so we split, convert each line, and rejoin.
@@ -91,6 +90,7 @@ export const docs = defineDocs({
   },
 });
 
+
 export default defineConfig({
   // Dates come from cache/last-modified.json, written before the build from
   // full git history (fetched when the build host has none); see
@@ -98,7 +98,9 @@ export default defineConfig({
   plugins: [lastModified({ versionControl: docsLastModified })],
   mdxOptions: {
     // Class-based Shiki token colours instead of a style attribute per token.
-    rehypeCodeOptions,
+    rehypeCodeOptions: {
+        ...rehypeCodeOptions,
+      },
     remarkPlugins: [
       remarkDirective,
       [
@@ -145,7 +147,6 @@ export default defineConfig({
           },
           name: "bun",
         },
-        { command: npmToVlt, name: "vlt" },
       ],
     },
   },

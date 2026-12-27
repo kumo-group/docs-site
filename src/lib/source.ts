@@ -2,7 +2,6 @@ import { createElement } from "react";
 import { docs } from "../../.source/server";
 import { type InferPageType, type LoaderPlugin, loader } from "fumadocs-core/source";
 import { lucideIconsPlugin } from "fumadocs-core/source/lucide-icons";
-import { openapiPlugin } from "fumadocs-openapi/server";
 import { BucketIcon } from "../components/icons/bucket";
 import { hiddenPagesPlugin } from "./hidden-pages";
 
@@ -54,7 +53,6 @@ export const source = loader({
     sidebarTitlePlugin(),
     customIconsPlugin(),
     lucideIconsPlugin(),
-    openapiPlugin(),
   ],
 });
 

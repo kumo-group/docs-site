@@ -7,7 +7,7 @@ import {
   DropdownMenuRadioGroup,
   DropdownMenuRadioItem,
   DropdownMenuTrigger,
-} from "@prisma/eclipse";
+} from "@kumo-group/eclipse";
 import { useDatabaseSelection } from "@/components/database-provider";
 import { DATABASES, normalizeDatabase, type Database } from "@/lib/database-selection";
 import { withDocsBasePath } from "@/lib/urls";

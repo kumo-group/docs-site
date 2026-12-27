@@ -9,7 +9,7 @@ import {
   useEffectEvent,
   useRef,
 } from "react";
-import { cn } from "@prisma-docs/ui/lib/cn";
+import { cn } from "@kumo-group/docs-ui/lib/cn";
 import { mergeRefs } from "../../lib/merge-refs";
 import { useOnChange } from "fumadocs-core/utils/use-on-change";
 

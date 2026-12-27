@@ -2,7 +2,7 @@ import type { Root } from "mdast";
 import type { Plugin } from "unified";
 import { visit } from "unist-util-visit";
 
-const CONSOLE_HOST = "console.prisma.io";
+const CONSOLE_HOST = "console.kumose.cc";
 
 const remarkConsoleUtm: Plugin<[], Root> = () => (tree, vfile) => {
   const filePath = vfile.path ?? "";

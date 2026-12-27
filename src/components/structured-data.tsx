@@ -5,12 +5,12 @@ import { formatSlugDisplayName } from "@/lib/breadcrumb-utils";
 import { getPageTitleText } from "@/lib/page-title";
 import type { InferPageType } from "fumadocs-core/source";
 import type { source } from "@/lib/source";
-import { JsonLd } from "@prisma-docs/ui/components/json-ld";
+import { JsonLd } from "@kumo-group/docs-ui/components/json-ld";
 import {
   createFaqPageJsonLd,
   extractFaqEntries,
   type FaqScope,
-} from "@prisma-docs/ui/lib/faq-structured-data";
+} from "@kumo-group/docs-ui/lib/faq-structured-data";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
@@ -101,12 +101,12 @@ export function getTechArticleSchema(page: DocsPage) {
     author: {
       "@type": "Organization",
       name: "Kumo Data, Inc.",
-      url: "https://www.prisma.io",
+      url: "https://dev.kumose.cc",
     },
     publisher: {
       "@type": "Organization",
       name: "Kumo",
-      url: "https://www.prisma.io",
+      url: "https://dev.kumose.cc",
       logo: {
         "@type": "ImageObject",
         url: `${baseUrl}/logo.png`,

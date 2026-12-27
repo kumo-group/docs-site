@@ -1,12 +1,12 @@
 "use client";
 import { useMemo, useState } from "react";
-import { CodeBlock, Pre } from "@prisma/eclipse";
-import { cn } from "@prisma-docs/ui/lib/cn";
+import { CodeBlock, Pre } from "@kumo-group/eclipse";
+import { cn } from "@kumo-group/docs-ui/lib/cn";
 import { withDocsBasePath } from "@/lib/urls";
 
-const CONSOLE_CLONE_URL = "https://console.prisma.io/new/clone";
+const CONSOLE_CLONE_URL = "https://console.kumose.cc/new/clone";
 const BUTTON_IMAGE_PATH = "/img/deploy-button.svg";
-const BUTTON_IMAGE_URL = `https://www.prisma.io/docs${BUTTON_IMAGE_PATH}`;
+const BUTTON_IMAGE_URL = `https://dev.kumose.cc/docs${BUTTON_IMAGE_PATH}`;
 const BUTTON_ALT = "Deploy with Kumo";
 const BUTTON_WIDTH = 172;
 const BUTTON_HEIGHT = 36;

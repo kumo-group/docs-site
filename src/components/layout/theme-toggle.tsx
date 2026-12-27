@@ -2,7 +2,7 @@
 import { Airplay, Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
 import { ComponentProps, useEffect, useState } from "react";
-import { cn } from "@prisma-docs/ui/lib/cn";
+import { cn } from "@kumo-group/docs-ui/lib/cn";
 
 const cycleOrder = ["light", "dark", "system"] as const;
 type ThemeChoice = (typeof cycleOrder)[number];

@@ -1,10 +1,9 @@
 @import "tailwindcss";
-@import "@prisma-docs/ui/brand-texture.css";
-@import "@prisma/eclipse/styles/globals.css";
+@import "@kumo-group/docs-ui/brand-texture.css";
+@import "@kumo-group/eclipse/styles/globals.css";
 @import "fumadocs-ui/css/shadcn.css";
 @import "fumadocs-ui/css/preset.css";
-@import "fumadocs-openapi/css/preset.css";
-@import "@prisma-docs/ui/styles";
+@import "@kumo-group/docs-ui/styles";
 @source "../../node_modules/streamdown/dist/*.js";
 
 /* Sora and the code face retain their Next font variables. Inter is one
@@ -36,7 +35,7 @@ h6 {
   letter-spacing: normal;
 }
 
-/* Body weight for the docs. `@prisma/eclipse` sets 380 in @layer base (Inter
+/* Body weight for the docs. `@kumo-group/eclipse` sets 380 in @layer base (Inter
    reads darker than SF at 400 in UI), and `fumadocs-ui/css/preset.css` also
    writes `body` in that layer, so the docs restate it unlayered here. The docs
    use the regular 400: long-form reading at 380 looked faint, worst in dark
@@ -45,7 +44,7 @@ body {
   font-weight: 400;
 }
 
-/* `.stretch-display` (from `@prisma-docs/ui`, out of scope for this rebrand)
+/* `.stretch-display` (from `@kumo-group/docs-ui`, out of scope for this rebrand)
    drives the Mona Sans VF `wdth`/`wght` axes. Sora has neither, so the axis
    settings are cleared and the brand display weight applied instead. */
 .stretch-display {
@@ -56,7 +55,7 @@ body {
 /* ---------------------------------------------------------------------------
    App chrome retheme — remap the shadcn/fumadocs shell variables onto prism.
 
-   `@prisma-docs/ui` (out of scope for this rebrand: apps/site, apps/blog and
+   `@kumo-group/docs-ui` (out of scope for this rebrand: apps/site, apps/blog and
    apps/docs consume it) still ships the previous identity in these variables —
    teal #16a394 accents, a #131420 blue-navy dark, and cool blue-gray text. The
    package cannot be edited, so the app remaps the same variable names here.
@@ -65,10 +64,6 @@ body {
    variables, so overriding the base set carries the whole shell: sidebar,
    TOC, breadcrumbs, tabs, buttons, popovers.
 
-   `fumadocs-openapi/css/preset.css` is imported alongside them here, but it
-   defines no colour of its own — it is utility classes resolving against the
-   same `--color-fd-*` aliases — so the remap below carries the API reference
-   surfaces too, and there is nothing extra to override for it.
 
    Placement and shape matter. These blocks sit after the @imports so they win
    on source order at equal specificity, and `:root` and `.dark` are BOTH
@@ -196,7 +191,7 @@ body {
    highlight, and a faint diagonal grid. Selectors hang off the class, not the
    Banner id, so renaming the dismissal key does not silently drop the style.
 --------------------------------------------------------------------------- */
-.prisma-next-banner {
+.kumo-next-banner {
   isolation: isolate;
   overflow: hidden;
   color: var(--color-foreground-neutral);
@@ -231,10 +226,10 @@ body {
   box-shadow:
     0 8px 28px rgba(1, 215, 228, 0.12),
     inset 0 -1px 0 rgba(15, 15, 15, 0.06);
-  animation: prisma-next-banner-flow 16s ease-in-out infinite alternate;
+  animation: kumo-next-banner-flow 16s ease-in-out infinite alternate;
 }
 
-.dark .prisma-next-banner {
+.dark .kumo-next-banner {
   color: #fafafa;
   border-bottom-color: color-mix(
     in oklab,
@@ -274,8 +269,8 @@ body {
     inset 0 -1px 0 rgba(0, 0, 0, 0.32);
 }
 
-.prisma-next-banner::before,
-.prisma-next-banner::after {
+.kumo-next-banner::before,
+.kumo-next-banner::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -285,7 +280,7 @@ body {
 /* Layer 1 is the travelling highlight — four spectrum stops in gradient order
    (cyan → yellow → orange → pink). Layer 2 is the 2px rule along the bottom
    edge, and it takes `--gradient-spectrum` verbatim. */
-.prisma-next-banner::before {
+.kumo-next-banner::before {
   background:
     linear-gradient(
       90deg,
@@ -304,10 +299,10 @@ body {
   background-size:
     42rem 100%,
     100% 2px;
-  animation: prisma-next-banner-sweep 8s ease-in-out infinite;
+  animation: kumo-next-banner-sweep 8s ease-in-out infinite;
 }
 
-.dark .prisma-next-banner::before {
+.dark .kumo-next-banner::before {
   background-image:
     linear-gradient(
       90deg,
@@ -321,7 +316,7 @@ body {
     var(--gradient-spectrum);
 }
 
-.prisma-next-banner::after {
+.kumo-next-banner::after {
   opacity: 0.35;
   background:
     linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent),
@@ -338,10 +333,10 @@ body {
   background-size:
     24rem 100%,
     32px 32px;
-  animation: prisma-next-banner-grid 20s linear infinite;
+  animation: kumo-next-banner-grid 20s linear infinite;
 }
 
-.dark .prisma-next-banner::after {
+.dark .kumo-next-banner::after {
   opacity: 0.48;
   background-image:
     linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.18), transparent),
@@ -355,7 +350,7 @@ body {
   mix-blend-mode: screen;
 }
 
-.prisma-next-banner .prisma-next-banner-content {
+.kumo-next-banner .kumo-next-banner-content {
   position: relative;
   z-index: 1;
 }
@@ -364,21 +359,21 @@ body {
    over fumadocs' absolutely-positioned close button (z-index auto) and
    swallows its clicks. Lift the button above the strip so the cross stays
    clickable. */
-.prisma-next-banner > button {
+.kumo-next-banner > button {
   z-index: 2;
 }
 
-.prisma-next-banner .prisma-next-banner-content .text-fd-muted-foreground {
+.kumo-next-banner .kumo-next-banner-content .text-fd-muted-foreground {
   color: var(--color-foreground-neutral-weak);
 }
 
-.dark .prisma-next-banner .prisma-next-banner-content .text-fd-muted-foreground {
+.dark .kumo-next-banner .kumo-next-banner-content .text-fd-muted-foreground {
   color: #a5a5a6;
 }
 
 /* The CTA inverts the surface: ink on paper, and in dark mode a cyan-ringed
    ink pill lifted by a prism glow. */
-.prisma-next-banner .prisma-next-banner-cta {
+.kumo-next-banner .kumo-next-banner-cta {
   display: inline-flex;
   align-items: center;
   gap: 4px;
@@ -388,13 +383,13 @@ body {
   box-shadow: 0 4px 16px rgba(1, 215, 228, 0.22);
 }
 
-.prisma-next-banner .prisma-next-banner-cta:hover {
+.kumo-next-banner .kumo-next-banner-cta:hover {
   color: #ffffff;
   background: #2a2a2a;
   border-color: #2a2a2a;
 }
 
-.dark .prisma-next-banner .prisma-next-banner-cta {
+.dark .kumo-next-banner .kumo-next-banner-cta {
   border-color: color-mix(in oklab, var(--color-prism-cyan-500) 48%, #ffffff);
   background: linear-gradient(
     135deg,
@@ -407,7 +402,7 @@ body {
     inset 0 1px 0 rgba(255, 255, 255, 0.18);
 }
 
-.dark .prisma-next-banner .prisma-next-banner-cta:hover {
+.dark .kumo-next-banner .kumo-next-banner-cta:hover {
   border-color: color-mix(in oklab, var(--color-prism-cyan-400) 70%, #ffffff);
   background: linear-gradient(
     135deg,
@@ -417,7 +412,7 @@ body {
   );
 }
 
-@keyframes prisma-next-banner-flow {
+@keyframes kumo-next-banner-flow {
   from {
     background-position:
       0% 50%,
@@ -435,7 +430,7 @@ body {
   }
 }
 
-@keyframes prisma-next-banner-sweep {
+@keyframes kumo-next-banner-sweep {
   0%,
   24% {
     background-position:
@@ -451,7 +446,7 @@ body {
   }
 }
 
-@keyframes prisma-next-banner-grid {
+@keyframes kumo-next-banner-grid {
   to {
     background-position:
       130% 0,
@@ -460,9 +455,9 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .prisma-next-banner,
-  .prisma-next-banner::before,
-  .prisma-next-banner::after {
+  .kumo-next-banner,
+  .kumo-next-banner::before,
+  .kumo-next-banner::after {
     animation: none;
   }
 }
@@ -570,7 +565,7 @@ body {
   --shell-ground: lab(96.508% -0.079751 -1.09795); /* Eclipse --canvas */
   --shell-card: #ffffff; /* Eclipse --background */
   --shell-card-edge: #e4e4de; /* Eclipse --border-weak, as the Console's card edge */
-  /* Eclipse's colours, copied by value until prisma/eclipse#16 ships them.
+  /* Eclipse's colours, copied by value until kumo/eclipse#16 ships them.
      The sidebar, the version toggle and the concept animations all read
      these. */
   --eclipse-foreground: #1a1a19;

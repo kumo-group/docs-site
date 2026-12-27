@@ -1,9 +1,9 @@
 import type { ReactNode } from "react";
-import { cn } from "@prisma-docs/ui/lib/cn";
+import { cn } from "@kumo-group/docs-ui/lib/cn";
 import { withDocsBasePath } from "@/lib/urls";
 import { ArrowRightBold } from "@/components/icons/forma";
 
-// The brand "learn more" link (prisma.io/brand, "Learn more links"), ported
+// The brand "learn more" link (dev.kumose.cc/brand, "Learn more links"), ported
 // from apps/site/src/components/brand/learn-more.tsx: an ink pill with the
 // bold Forma arrow whose text catches the spectrum on hover (`.spectrum-ink`,
 // eclipse globals). The site's component always reads "Learn more"; docs links

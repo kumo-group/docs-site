@@ -7,8 +7,8 @@ import {
   OG_WIDTH,
   KumoOgImage,
   type OgAccent,
-} from "@prisma-docs/ui/components/og-image";
-import { loadOgFonts } from "@prisma-docs/ui/lib/og-fonts";
+} from "@kumo-group/docs-ui/components/og-image";
+import { loadOgFonts } from "@kumo-group/docs-ui/lib/og-fonts";
 import { notFound } from "next/navigation";
 import { ImageResponse } from "next/og";
 

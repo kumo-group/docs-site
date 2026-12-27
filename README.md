@@ -1,89 +1,134 @@
 # Kumo Documentation
 
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](https://github.com/prisma/docs/blob/main/CONTRIBUTING.md) [![Discord](https://img.shields.io/discord/937751382725886062)](https://discord.com/invite/prisma-937751382725886062?utm_source=twitter&utm_medium=bio&dub_id=0HxLEKaaOg6pL0OL)
+The Kumo documentation application is an independently maintained and independently deployed Next.js application.
 
-The docs app is a Next.js site in the monorepo. All commands below assume you’re in the **repository root** unless noted.
+Its public entry points are:
 
----
+- **Developer site:** https://dev.kumose.cc
+- **Documentation:** https://dev.kumose.cc/docs
 
-## Quick start
+The developer site proxies `/docs` to this application. The application maintains its own repository, dependencies, build process, and deployment lifecycle.
+
+## Requirements
+
+- Node.js compatible with the versions required by the dependencies.
+- pnpm.
+
+The repository does not currently pin a Node.js version in `package.json`. Use the Node.js version selected by the deployment environment and CI.
+
+## Getting started
+
+Install dependencies:
 
 ```bash
-# From repo root: install deps for all workspaces
 pnpm install
-
-# Run the docs app (and other apps via Turbo)
-pnpm dev
 ```
 
-Open http://localhost:3001 in your browser.
-
----
-
-## Working from the monorepo root
-
-### Run docs only
-
-```bash
-pnpm --filter docs dev
-```
-
-### Build docs only
-
-```bash
-pnpm --filter docs build
-```
-
-The build runs `fetch-openapi` before `next build` to pull the latest Management API spec.
-
-### Run all apps
+Start the development server:
 
 ```bash
 pnpm dev
 ```
 
-Turbo runs `dev` for every app in parallel (site on 3000, docs on 3001, blog on 3002, eclipse on 3003).
+Open http://localhost:3001/docs.
 
----
+Build the application:
 
-## Content and structure
+```bash
+pnpm build
+```
 
-| Path | Purpose |
-|------|---------|
-| `apps/docs/content/docs/` | Docs content, including latest pages and versioned ORM content under `orm/v6/` |
-| `apps/docs/source.config.ts` | Fumadocs config (collections, meta, plugins) |
-| `apps/docs/cli.json` | CLI reference data |
+Run the production server locally:
 
-Sidebar and structure come from `meta.json` in each folder. See [Fumadocs collections](https://fumadocs.dev/docs/mdx/collections) for details.
+```bash
+pnpm start
+```
 
----
+The production server listens on port `3001`.
 
-## Scripts
+## URL and deployment model
 
-Run these from the repo root with `pnpm --filter docs <script>`:
+The application is mounted under `/docs` on the developer site.
 
-| Script | Description |
-|--------|-------------|
-| `lint:links` | Validate internal and external links |
-| `lint:code` | Lint code blocks in MDX |
-| `lint:spellcheck` | Spell-check content |
-| `fetch-openapi` | Fetch Management API OpenAPI spec (runs automatically before build) |
+The relevant Next.js configuration is:
 
----
+```js
+basePath: "/docs",
+assetPrefix: "/docs-static",
+```
 
-## Dependencies
+The public routing layer must forward both paths to this application:
 
-The docs app uses workspace packages:
+| Public path | Destination |
+| --- | --- |
+| `/docs/*` | Docs application |
+| `/docs-static/*` | Docs application's static assets |
 
-- `@prisma/eclipse` — design system components
-- `@prisma-docs/ui` — shared UI components, utilities, and config
+The `/docs-static` route is intentional in the current deployment configuration. Do not remove or change it without updating and verifying the developer site's reverse-proxy configuration.
 
-If you change those packages, rebuild or run them in watch mode so docs sees updates.
+The application uses the developer site's origin for absolute metadata URLs.
 
----
+Production deployments should set:
 
-## Contributing
+```env
+NEXT_PUBLIC_SITE_ORIGIN=https://dev.kumose.cc
+```
 
-- Use the `(docs)` scope in commit messages when changes are docs-only: `feat(docs): update getting started`
-- Run lint/build for affected workspaces before pushing
-- See [CONTRIBUTING.md](../../CONTRIBUTING.md) for full workflow and commit rules
+`NEXT_PUBLIC_SITE_ORIGIN` must contain the origin only. Do not include `/docs`; the application's `basePath` helpers add that prefix where required.
+
+For local development, the default origin is `http://localhost:3001`.
+
+## Documentation content
+
+The first-stage content source is local:
+
+```text
+content/docs/
+```
+
+Fumadocs configuration is defined in:
+
+```text
+source.config.ts
+```
+
+The application compiles and serves this local content through the existing Fumadocs MDX pipeline. Building the application does not require fetching other documentation repositories.
+
+Sidebar structure and folder metadata are defined by `meta.json` files alongside the MDX content. Application-level sidebar section configuration is maintained separately in `src/lib/sidebar-sections.tsx`.
+
+## Useful commands
+
+| Command | Purpose |
+| --- | --- |
+| `pnpm dev` | Start the development server |
+| `pnpm build` | Generate last-modified metadata and build Next.js |
+| `pnpm start` | Start the production server on port 3001 |
+| `pnpm test` | Run the Node.js test suite |
+| `pnpm types:check` | Generate Fumadocs/Next types and run TypeScript |
+| `pnpm lint:links` | Check documentation links |
+| `pnpm lint:agent-ready` | Check AI-agent readiness |
+| `pnpm lint:external-links` | Check external links |
+| `pnpm lint:images` | Check documentation images |
+| `pnpm lint:code` | Check code blocks |
+| `pnpm lint:spellcheck` | Spell-check MDX and JSON content |
+| `pnpm audit:redirects` | Audit redirect configuration |
+| `pnpm redirects:md:check` | Check Markdown redirect synchronization |
+
+The `check` command runs formatting, lint fixes, and tests. It modifies files through its formatter and linter, so inspect the working tree before using it.
+
+## Shared packages
+
+The application consumes published packages:
+
+- `@kumo-group/docs-ui`
+- `@kumo-group/eclipse`
+
+Changes to those packages should be released and consumed through their package versions rather than relying on the former monorepo workspace layout.
+
+## Repository boundaries
+
+This repository owns the Docs application and its local documentation content.
+
+The developer site owns the public site shell and the `/docs` reverse-proxy integration. The main Kumo site owns the overall Kumo website identity.
+
+Future aggregation of documentation from other project repositories is a separate phase. It is not a prerequisite for building this repository.

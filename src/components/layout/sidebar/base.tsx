@@ -14,7 +14,7 @@ import {
 } from "react";
 import Link, { type LinkProps } from "fumadocs-core/link";
 import { useOnChange } from "fumadocs-core/utils/use-on-change";
-import { cn } from "@prisma-docs/ui/lib/cn";
+import { cn } from "@kumo-group/docs-ui/lib/cn";
 import { ScrollArea, type ScrollAreaProps, ScrollViewport } from "../../ui/scroll-area";
 import { isActive } from "../../../lib/urls";
 import {

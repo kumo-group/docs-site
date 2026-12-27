@@ -1,44 +1,3 @@
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
-
-type OpenApiSpec = {
-  paths?: Record<string, Record<string, OpenApiOperation | undefined>>;
-};
-
-type OpenApiOperation = {
-  summary?: string;
-  description?: string;
-  parameters?: OpenApiParameter[];
-  requestBody?: {
-    content?: Record<string, { schema?: JsonSchema } | undefined>;
-  };
-  responses?: Record<string, { description?: string } | undefined>;
-};
-
-type OpenApiParameter = {
-  name?: string;
-  in?: string;
-  description?: string;
-  required?: boolean;
-  schema?: JsonSchema;
-};
-
-type JsonSchema = {
-  type?: string | string[];
-  description?: string;
-  default?: unknown;
-  enum?: unknown[];
-  properties?: Record<string, JsonSchema | undefined>;
-  required?: string[];
-  $ref?: string;
-};
-
-type ApiPageOperation = {
-  path?: string;
-  method?: string;
-};
-
-let openApiSpecCache: OpenApiSpec | null | undefined;
 
 function getAttribute(attrs: string, name: string) {
   const pattern = new RegExp(
@@ -46,138 +5,6 @@ function getAttribute(attrs: string, name: string) {
   );
   const match = attrs.match(pattern);
   return match?.slice(1).find((value) => value !== undefined);
-}
-
-function cleanInlineText(value: string | undefined) {
-  return value?.replace(/\s+/g, " ").trim();
-}
-
-function formatDefaultValue(value: unknown) {
-  if (value === undefined) return undefined;
-  return typeof value === "string" ? value : JSON.stringify(value);
-}
-
-function formatSchemaType(schema: JsonSchema | undefined) {
-  if (!schema) return undefined;
-  if (schema.$ref) return schema.$ref.split("/").at(-1);
-  if (Array.isArray(schema.type)) return schema.type.join(" | ");
-  if (schema.type) return schema.type;
-  if (schema.enum) return "enum";
-  if (schema.properties) return "object";
-  return undefined;
-}
-
-function getJsonSchema(content: OpenApiOperation["requestBody"] | undefined) {
-  return content?.content?.["application/json"]?.schema;
-}
-
-function loadOpenApiSpec() {
-  if (openApiSpecCache !== undefined) return openApiSpecCache;
-
-  for (const cachePath of [
-    join(process.cwd(), "cache", "openapi.json"),
-    join(process.cwd(), "apps/docs/cache/openapi.json"),
-  ]) {
-    try {
-      openApiSpecCache = JSON.parse(readFileSync(cachePath, "utf8")) as OpenApiSpec;
-      return openApiSpecCache;
-    } catch {}
-  }
-
-  openApiSpecCache = null;
-  return openApiSpecCache;
-}
-
-function getOpenApiOperation(path: string, method: string) {
-  const spec = loadOpenApiSpec();
-  return spec?.paths?.[path]?.[method.toLowerCase()];
-}
-
-function formatParameter(parameter: OpenApiParameter) {
-  const name = parameter.name ?? "parameter";
-  const location = parameter.in ? `${parameter.in}` : "parameter";
-  const required = parameter.required ? "required" : "optional";
-  const type = formatSchemaType(parameter.schema);
-  const details = [location, type, required].filter(Boolean).join(", ");
-  const description = cleanInlineText(parameter.description ?? parameter.schema?.description);
-  const suffix = description ? `: ${description}` : "";
-
-  return `- \`${name}\`${details ? ` (${details})` : ""}${suffix}`;
-}
-
-function formatRequestBody(operation: OpenApiOperation) {
-  const schema = getJsonSchema(operation.requestBody);
-  const properties = schema?.properties;
-  if (!properties) return "";
-
-  const required = new Set(schema.required ?? []);
-  const lines = Object.entries(properties).map(([name, property]) => {
-    const type = formatSchemaType(property);
-    const defaultValue = formatDefaultValue(property?.default);
-    const description = cleanInlineText(property?.description);
-    const details = [type, required.has(name) ? "required" : "optional"].filter(Boolean).join(", ");
-    const metadata = [
-      description,
-      defaultValue !== undefined ? `Default: \`${defaultValue}\`.` : undefined,
-    ].filter(Boolean);
-
-    return `- \`${name}\`${details ? ` (${details})` : ""}${metadata.length > 0 ? `: ${metadata.join(" ")}` : ""}`;
-  });
-
-  return lines.length > 0 ? `\n\n#### Request body\n\n${lines.join("\n")}` : "";
-}
-
-function formatResponses(operation: OpenApiOperation) {
-  const responses = operation.responses;
-  if (!responses) return "";
-
-  const lines = Object.entries(responses).map(([status, response]) => {
-    const description = cleanInlineText(response?.description);
-    return `- \`${status}\`${description ? `: ${description}` : ""}`;
-  });
-
-  return lines.length > 0 ? `\n\n#### Responses\n\n${lines.join("\n")}` : "";
-}
-
-function parseApiPageOperations(value: string): ApiPageOperation[] {
-  const match = value.match(/operations=\{\s*(\[[\s\S]*?\])\s*\}/);
-  if (!match) return [];
-
-  try {
-    const operations = JSON.parse(match[1]) as ApiPageOperation[];
-    return Array.isArray(operations) ? operations : [];
-  } catch {
-    return [];
-  }
-}
-
-function formatApiOperation(operation: ApiPageOperation) {
-  if (!operation.path || !operation.method) return "";
-
-  const method = operation.method.toUpperCase();
-  const apiOperation = getOpenApiOperation(operation.path, operation.method);
-  const summary = cleanInlineText(apiOperation?.summary);
-  const description = cleanInlineText(apiOperation?.description);
-  const parameters = apiOperation?.parameters ?? [];
-  const parameterText =
-    parameters.length > 0
-      ? `\n\n#### Parameters\n\n${parameters.map(formatParameter).join("\n")}`
-      : "";
-  const requestBodyText = apiOperation ? formatRequestBody(apiOperation) : "";
-  const responsesText = apiOperation ? formatResponses(apiOperation) : "";
-  const title = summary ? `### ${summary}` : `### ${method} ${operation.path}`;
-  const endpoint = `\`${method} ${operation.path}\``;
-
-  return `${title}\n\n${endpoint}${description ? `\n\n${description}` : ""}${parameterText}${requestBodyText}${responsesText}`;
-}
-
-function formatApiPage(value: string) {
-  const operations = parseApiPageOperations(value);
-  const text = operations.map(formatApiOperation).filter(Boolean).join("\n\n");
-
-  if (!text) return "## API reference\n\n_API reference details unavailable in markdown output._";
-
-  return `## API reference\n\n${text}`;
 }
 
 function trimComponentContent(value: string) {
@@ -485,13 +312,6 @@ function createProtector(input: string, label: string) {
   };
 }
 
-/**
- * `prisma-output` marks `prisma` CLI output for the site's colouring; to an agent the
- * block is plain text, so it says `text`.
- */
-function withPlainKumoOutputLanguage(fence: string) {
-  return fence.replace(/^([ \t]*[`~]{3,})prisma-output(?=[ \t\r\n])/, "$1text");
-}
 
 /**
  * Replaces every fenced code block with a single-line placeholder token so the
@@ -510,7 +330,7 @@ export function protectFencedCodeBlocks(markdown: string) {
     /^([ \t]*)([`~]{3,})[^\n]*\n[\s\S]*?^\1\2\s*$/gm,
     (match, indent: string) => {
       const token = protector.token(blocks.length);
-      blocks.push({ text: withPlainKumoOutputLanguage(match), indent });
+      blocks.push({ text: match, indent });
       return indent + token;
     },
   );
@@ -788,7 +608,6 @@ export function normalizeProcessedMarkdown(
         replaceComponentBlocks(
           replaceComponentBlocks(componentMarkdown, "Card", formatCard)
             .replace(/<\/?Cards[^>]*>/g, "")
-            .replace(/<APIPage\b([\s\S]*?)\/>/g, (match: string) => formatApiPage(match))
             .replace(/<Youtube\b([\s\S]*?)\/>/g, (_match, attrs: string) => formatYoutube(attrs)),
           "WorkflowLink",
           formatWorkflowLink,

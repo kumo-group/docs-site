@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { cn } from "@prisma-docs/ui/lib/cn";
+import { cn } from "@kumo-group/docs-ui/lib/cn";
 
 type StatusIndicator = "none" | "minor" | "major" | "critical";
 
@@ -47,10 +47,10 @@ export function StatusIndicator() {
   useEffect(() => {
     const fetchStatus = () => {
       Promise.allSettled([
-        fetch("https://www.prisma-status.com/api/v2/status.json").then(
+        fetch("https://status.kumose.cc/api/v2/status.json").then(
           (res) => res.json() as Promise<StatusResponse>,
         ),
-        fetch("https://www.prisma-status.com/api/v2/incidents/unresolved.json").then(
+        fetch("https://status.kumose.cc/api/v2/incidents/unresolved.json").then(
           (res) => res.json() as Promise<IncidentsResponse>,
         ),
       ]).then(([statusResult, incidentsResult]) => {
@@ -90,7 +90,7 @@ export function StatusIndicator() {
 
   return (
     <a
-      href="https://www.prisma-status.com"
+      href="https://status.kumose.cc"
       target="_blank"
       rel="noopener noreferrer"
       // Lined up with the sidebar rows above: the dot sits in a 14px slot

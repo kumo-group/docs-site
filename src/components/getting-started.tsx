@@ -14,9 +14,8 @@ import {
   useState,
 } from "react";
 import { ArrowRight, Check, Copy, Sparkles, X } from "lucide-react";
-import posthog from "posthog-js";
 import { useCopyButton } from "fumadocs-ui/utils/use-copy-button";
-import { cn } from "@prisma-docs/ui/lib/cn";
+import { cn } from "@kumo-group/docs-ui/lib/cn";
 import { withDocsBasePath } from "@/lib/urls";
 import { LearnMore } from "@/components/brand/learn-more";
 import { GlassPrism } from "@/components/brand/glass-prism";
@@ -33,8 +32,6 @@ function InlineCode({ text }: { text: string }) {
     <>
       {parts.map((part, i) =>
         i % 2 === 1 ? (
-          // The docs' hairline inline-code chip (global.css), and a command
-          // never splits across lines ("npx" / "create-prisma@stable").
           <code
             key={i}
             className="whitespace-nowrap rounded border border-fd-foreground/[0.09] bg-fd-foreground/[0.025] px-1 font-mono text-[0.875em] text-fd-foreground"
@@ -181,7 +178,6 @@ export function AgentPrompt({
   const [open, setOpen] = useState(false);
   const [checked, onCopy] = useCopyButton(async () => {
     await navigator.clipboard.writeText(copyText(bodyRef.current));
-    posthog.capture("docs:copy_prompt", { page_path: window.location.pathname });
   });
 
   return (
@@ -609,7 +605,7 @@ export function WorkflowHero({ children }: { children: ReactNode }) {
             ].join(","),
           }}
         />
-        {/* No prism ray here: the brand doctrine (prisma.io/brand) makes the
+        {/* No prism ray here: the brand doctrine (dev.kumose.cc/brand) makes the
             ray a state, never a static background stripe. */}
       </div>
       {/* The intro reads as the page's description, styled like every other
@@ -762,7 +758,6 @@ export function DeployCallout({
 }) {
   const [checked, onCopy] = useCopyButton(async () => {
     await navigator.clipboard.writeText(command);
-    posthog.capture("docs:copy_command", { page_path: window.location.pathname, command });
   });
 
   return (
@@ -884,7 +879,6 @@ export function CommandRow({
 }) {
   const [checked, onCopy] = useCopyButton(async () => {
     await navigator.clipboard.writeText(command);
-    posthog.capture("docs:copy_command", { page_path: window.location.pathname, command });
   });
 
   return (
@@ -1059,7 +1053,6 @@ export function SetupPath({ label, guideHref, guideTitle = "Guide", children }: 
   const [checked, onCopy] = useCopyButton(async () => {
     const prompt = ref.current?.querySelector<HTMLElement>("[data-setup-prompt]") ?? null;
     await navigator.clipboard.writeText(copyText(prompt));
-    posthog.capture("docs:copy_prompt", { page_path: window.location.pathname });
   });
 
   return (

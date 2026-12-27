@@ -1,6 +1,6 @@
 "use client";
 import { useTranslations } from "@fuma-translate/react";
-import { cn } from "@prisma-docs/ui/lib/cn";
+import { cn } from "@kumo-group/docs-ui/lib/cn";
 import { type ComponentProps, useRef } from "react";
 import { mergeRefs } from "../../lib/merge-refs";
 import { TocThumb, useTOCItems } from "./index";

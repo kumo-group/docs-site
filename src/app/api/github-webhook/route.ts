@@ -55,7 +55,7 @@ export async function POST(req: Request) {
   const membershipResults = await Promise.all(
     teamSlugs.map((slug) =>
       fetch(
-        `https://api.github.com/orgs/prisma/teams/${encodeURIComponent(slug)}/memberships/${encodeURIComponent(pr.user.login)}`,
+        `https://api.github.com/orgs/kumo-group/teams/${encodeURIComponent(slug)}/memberships/${encodeURIComponent(pr.user.login)}`,
         { headers: authHeaders },
       ),
     ),

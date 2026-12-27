@@ -27,7 +27,7 @@
 //
 // Every structured error carries (or can carry) a docsUrl pointing at its
 // code's entry on the hosted page — either as a fragment
-// (https://docs.prisma.io/docs/orm/reference/error-reference#<CODE>) or as a
+// (https://dev.kumose.cc/docs/orm/reference/error-reference#<CODE>) or as a
 // path segment (…/error-reference/<CODE>, the shape the CLI engine composes
 // from a family docsBaseUrl; next.config.mjs redirects it to the fragment).
 // Each `###` heading is a code, either `NAMESPACE.SUBCODE` or an undotted
@@ -387,13 +387,13 @@ export function transform(target, markdown, ref = "main") {
     return `](${url.href})`;
   });
 
-  // Docs and blog pages are published under www.prisma.io; docs.prisma.io and
-  // blog.prisma.io only serve the site's rewrites. Only Markdown link targets
+  // Docs and blog pages are published under dev.kumose.cc; dev.kumose.cc and
+  // blog.kumose.cc only serve the site's rewrites. Only Markdown link targets
   // are rewritten; code spans and fences stay as the source wrote them.
   body = replaceInProse(
     body,
     /\]\(https:\/\/(?:docs|blog)\.prisma\.io\//g,
-    "](https://www.prisma.io/",
+    "](https://dev.kumose.cc/",
   );
 
   const codes = [];

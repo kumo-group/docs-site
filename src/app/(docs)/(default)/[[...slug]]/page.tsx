@@ -1,11 +1,11 @@
 import { DatabaseCrumb } from "@/components/database-switcher";
-import { pageContent } from "@prisma-docs/ui/lib/page-content";
+import { pageContent } from "@kumo-group/docs-ui/lib/page-content";
 import { getPageImage, source } from "@/lib/source";
 import { getPageTitleText } from "@/lib/page-title";
 import { getBaseUrl, withDocsBasePath, withMarkdownPath } from "@/lib/urls";
 import { resolveCanonicalUrl } from "@/lib/canonical";
 import { getPageVersion, withVersionDescription, withVersionTitle } from "@/lib/version-metadata";
-import { Badge } from "@prisma/eclipse";
+import { Badge } from "@kumo-group/eclipse";
 import { notFound } from "next/navigation";
 import { getMDXComponents } from "@/mdx-components";
 import type { Metadata } from "next";
@@ -13,7 +13,7 @@ import { createRelativeLink } from "fumadocs-ui/mdx";
 import { CopyPromptButton, PageActions, PageActionsList } from "@/components/page-actions";
 import { getPromptContent } from "@/lib/get-prompt-content";
 import { getPageFooterItems } from "@/lib/page-footer-items";
-import { cn } from "@prisma-docs/ui/lib/cn";
+import { cn } from "@kumo-group/docs-ui/lib/cn";
 import {
   DocsBody,
   DocsDescription,
@@ -138,7 +138,7 @@ export default async function Page({ params }: { params: Promise<PageParams> }) 
               data-markdown-ignore
             >
               <EditOnGitHub
-                href={`https://github.com/prisma/docs/edit/main/apps/docs/content/docs/${page.path}`}
+                href={`https://github.com/kumo-group/docs-site/edit/master/content/docs/${page.path}`}
               />
               {lastModified && <PageLastUpdate date={lastModified} />}
             </div>

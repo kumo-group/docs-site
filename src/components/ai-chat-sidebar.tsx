@@ -3,9 +3,9 @@
 import dynamic from "next/dynamic";
 import { SparklesIcon } from "lucide-react";
 import { useEffect, useState } from "react";
-import { cn } from "@prisma-docs/ui/lib/cn";
+import { cn } from "@kumo-group/docs-ui/lib/cn";
 import { buttonVariants } from "@/components/ui/button";
-import { Drawer, DrawerTrigger } from "@prisma-docs/ui/components/drawer";
+import { Drawer, DrawerTrigger } from "@kumo-group/docs-ui/components/drawer";
 import { useAIChatContext } from "@/hooks/use-ai-chat";
 import { useIsMobile } from "@/hooks/use-mobile";
 

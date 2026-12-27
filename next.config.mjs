@@ -1,15 +1,21 @@
-import { securityHeaders } from "../../packages/ui/security-headers.mjs";
 import { withMarkdownSuffixes } from "./markdown-redirects.mjs";
-import {
-  composerBuild,
-  composerNextConfig,
-  composerPublicDocumentHeaders,
-} from "../../composer/next-config.mjs";
-import { fileURLToPath } from "node:url";
-import { withSentryConfig } from "@sentry/nextjs/config";
 import { createMDX } from "fumadocs-mdx/next";
 
 const withMDX = createMDX();
+
+// Security headers owned by this application. The old shared workspace CSP
+// included services that are not necessarily used by this docs site; keep the
+// broadly applicable protections here and add a site-specific CSP separately
+// once all script, frame, image, font, and connect origins have been audited.
+const securityHeaders = [
+  { key: "X-Frame-Options", value: "SAMEORIGIN" },
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  {
+    key: "Strict-Transport-Security",
+    value: "max-age=63072000; includeSubDomains; preload",
+  },
+];
 
 const llmsTxtHeader = {
   key: "Link",
@@ -42,7 +48,6 @@ const allowedDevOrigins = (process.env.ALLOWED_DEV_ORIGINS ?? "localhost,127.0.0
 /** @type {import('next').NextConfig} */
 const config = {
   poweredByHeader: false,
-  ...composerNextConfig,
   async redirects() {
     const redirects = [
       {
@@ -51,13 +56,12 @@ const config = {
         permanent: true,
         basePath: false,
       },
-      // Direct hits on the docs origin host (docs.prisma.io/robots.txt) get a
-      // disallow-all robots.txt so the duplicate host is not crawled. Google
-      // follows robots.txt redirects and treats the target as this host's
-      // robots file. A basePath-free rewrite is not allowed for internal
-      // destinations, hence the redirect. The canonical
-      // www.prisma.io/robots.txt is served by apps/site and never reaches
-      // this app.
+      // Direct hits on this independently deployed application's origin
+      // receive a disallow-all robots.txt so the deployment hostname cannot
+      // compete with the public /docs URLs. The developer site's root
+      // /robots.txt is owned by that site and never reaches this app.
+      // A basePath-free rewrite is not suitable for this internal destination,
+      // hence the redirect to the app's robots-origin.txt route.
       {
         source: "/robots.txt",
         destination: "/docs/robots-origin.txt",
@@ -1584,18 +1588,11 @@ const config = {
   },
   basePath: "/docs",
   assetPrefix: "/docs-static",
-  ...(composerBuild
-    ? {
-        cacheHandler: fileURLToPath(new URL("../../composer/next-cache.cjs", import.meta.url)),
-        images: { customCacheHandler: true },
-      }
-    : {}),
   allowedDevOrigins,
   reactStrictMode: true,
 
-  transpilePackages: ["@prisma/eclipse"],
+  transpilePackages: ["@kumo-group/eclipse"],
   experimental: {
-    ...composerNextConfig.experimental,
     globalNotFound: true,
   },
   // No Cache-Control here, deliberately. The SEO audit's TTFB finding invited a
@@ -1626,28 +1623,15 @@ const config = {
       },
       {
         source: "/",
-        headers: [...docsRootMarkdownHeaders, ...composerPublicDocumentHeaders],
+        headers: docsRootMarkdownHeaders,
       },
       {
         source:
           "/:path((?!api(?:/|$)|llms(?:\\.|/|$)|og(?:/|$)|rss\\.xml$|sitemap(?:\\.xml)?$|favicon\\.ico$|.*\\.[^/]+$).+)",
-        headers: [...docsMarkdownHeaders, ...composerPublicDocumentHeaders],
+        headers: docsMarkdownHeaders,
       },
     ];
   },
 };
 
-export default withSentryConfig(withMDX(config), {
-  org: "prisma-ch",
-  project: "javascript-nextjs",
-  authToken: process.env.SENTRY_AUTH_TOKEN,
-  tunnelRoute: "/monitoring",
-  silent: !process.env.CI,
-  widenClientFileUpload: true,
-  webpack: {
-    automaticVercelMonitors: true,
-    treeshake: {
-      removeDebugLogging: true,
-    },
-  },
-});
+export default withMDX(config);

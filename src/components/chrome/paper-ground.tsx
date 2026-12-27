@@ -1,4 +1,4 @@
-import { BrandGrain } from "@prisma-docs/ui/components/brand-grain";
+import { BrandGrain } from "@kumo-group/docs-ui/components/brand-grain";
 // Reuse the exact brand grain as a baked, content-hashed picture. It needs
 // neither a cold image conversion nor a basePath-specific optimizer URL.
 // It fills its nearest positioned parent: the sidebar panel, the one place

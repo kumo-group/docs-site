@@ -20,14 +20,14 @@ import {
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { buttonVariants } from "@/components/ui/button";
-import { cn } from "@prisma-docs/ui/lib/cn";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@prisma-docs/ui/components/tooltip";
+import { cn } from "@kumo-group/docs-ui/lib/cn";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@kumo-group/docs-ui/components/tooltip";
 import {
   DrawerContent,
   DrawerDescription,
   DrawerHeader,
   DrawerTitle,
-} from "@prisma-docs/ui/components/drawer";
+} from "@kumo-group/docs-ui/components/drawer";
 import {
   useChatPersistence,
   type ChatMessage,

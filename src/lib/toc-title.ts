@@ -18,7 +18,7 @@ import {
  * 1. Nested anchors, which is invalid HTML — the browser closes the outer `<a>`
  *    early, so the TOC entry stops linking to its heading.
  * 2. The inner href is written for the docs app's own router (`/orm/v7/...`),
- *    but a raw `<a>` is resolved by the browser against www.prisma.io, where it
+ *    but a raw `<a>` is resolved by the browser against dev.kumose.cc, where it
  *    is missing the `/docs` basePath and 404s.
  *
  * Only the `<a>` is unwrapped (its children stay). Other inline elements are

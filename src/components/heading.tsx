@@ -2,7 +2,7 @@
 
 import { useCopyButton } from "fumadocs-ui/utils/use-copy-button";
 import type { ComponentPropsWithoutRef } from "react";
-import { cn } from "@prisma-docs/ui/lib/cn";
+import { cn } from "@kumo-group/docs-ui/lib/cn";
 
 type HeadingTag = "h1" | "h2" | "h3" | "h4" | "h5" | "h6";
 

@@ -4,7 +4,6 @@ import { authLinks, baseOptions, links } from "@/lib/layout.shared";
 import type { LinkItemType } from "@/components/layout/link-item";
 import { DocsLayout } from "@/components/layout/notebook";
 import { DocsBody, DocsPage } from "@/components/layout/notebook/page";
-import { NotFoundTracker } from "@/components/not-found-tracker";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -25,7 +24,6 @@ export default function NotFound() {
       sidebar={{ collapsible: false }}
       tree={getClientPageTree(source.pageTree)}
     >
-      <NotFoundTracker />
       <DocsPage
         footer={{ enabled: false }}
         full={true}
@@ -51,7 +49,7 @@ export default function NotFound() {
               We could not find the page you were looking for
             </p>
             <a
-              href="https://www.prisma.io/docs"
+              href="https://dev.kumose.cc/docs"
               className="text-fd-muted-foreground hover:text-fd-foreground transition-colors hover:underline motion-reduce:transition-none"
             >
               Go to docs
